@@ -1,0 +1,2 @@
+(function($){"use strict";if($(".dynamic-year").length){let currentYear=new Date().getFullYear();$(".dynamic-year").html(currentYear)}
+if($(".wow").length){var wow=new WOW({boxClass:"wow",animateClass:"animated",mobile:!0,live:!0,});wow.init()}})(jQuery)
