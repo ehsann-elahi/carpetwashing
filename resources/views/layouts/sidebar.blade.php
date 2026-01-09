@@ -1,115 +1,95 @@
-<!-- main slider start -->
- <style>
-    /* Base styles (for large screens) */
-.main-slider__item h2 {
-    font-size: 18px;
-}
-
-.main-slider__item h1 {
-    font-size: 55px;
-    color: var(--floens-black2, #2b1e16);
-    font-weight: 700;
-    line-height: 1.09;
-    letter-spacing: var(--floens-letter-space-xl, -1.65px);
-    margin: 0 0 0;
-}
-
-.main-slider__item p {
-    font-size: 16px;
-}
-@media (max-width: 768px) {
-    .main-slider__item h2 {
-      
-        margin-top: 15px;
-    }}
-/* Responsive styles for mobile devices */
-@media (max-width: 575.98px) {
-    .main-slider__item h2 {
-        font-size: 14px;
-        margin-top: 13px;
+<style>
+    /* Hero Section Wrapper */
+    .hero-section {
+        position: relative;
+        width: 100%;
+        height: 90vh;
+        min-height: 550px;
+        display: flex;
+        align-items: center;
+        justify-content: flex-start;
+        padding: 0 7%;
+        overflow: hidden;
     }
 
-    .main-slider__item h1 {
-        font-size: 30px;
-        letter-spacing: -0.5px;
-        line-height: 1.2;
+    /* Background Image */
+    .hero-bg {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-image: url("assets/frontened/images/all/carpet-washing-projects-02.webp");
+        background-size: cover;
+        background-position: center;
+        filter: brightness(0.78);
+        z-index: -1;
     }
 
-    .main-slider__item p {
-        font-size: 14px;
+    /* Content */
+    .hero-content {
+        max-width: 550px;
+        color: #fff;
     }
-}
 
- </style>
+    .hero-content h1 {
+        font-size: 52px;
+        font-weight: 700;
+        line-height: 1.1;
+        margin-bottom: 15px;
+    }
 
-<section class="main-slider hero-slider">
+    .hero-content p {
+        font-size: 18px;
+        margin-bottom: 30px;
+        opacity: 0.9;
+    }
 
-    <!-- Background Image -->
-    <div class="main-slider__bg" style="background-image: url(assets/frontened/images/all/bggg.png);"></div>
+    /* CTA Button */
+    .hero-btn {
+        display: inline-block;
+        background: #d7a463;
+        padding: 14px 34px;
+        color: #fff;
+        font-size: 16px;
+        font-weight: 600;
+        border-radius: 6px;
+        text-decoration: none;
+        transition: 0.3s ease;
+    }
 
-    <!-- Social Icons -->
-    <!-- <div class="hero-slider__social">
-        <a href="https://facebook.com/"><i class="icon-facebook"></i><span class="sr-only">Facebook</span></a>
-        <a href="https://twitter.com/"><i class="icon-twitter"></i><span class="sr-only">Twitter</span></a>
-        <a href="https://instagram.com/"><i class="icon-instagram"></i><span class="sr-only">Instagram</span></a>
-        <a href="https://youtube.com/"><i class="icon-youtube"></i><span class="sr-only">Youtube</span></a>
-    </div> -->
+    .hero-btn:hover {
+        background: #bf8b4d;
+    }
 
-    <!-- Scroll Button -->
-    <a href="#about" class="main-slider__scroll-btn"><span></span></a>
+    /* Responsive */
+    @media (max-width: 767px) {
+        .hero-section {
+            height: 80vh;
+            padding: 0 5%;
+        }
 
-    <!-- Static Main Image (NO Slick) -->
-    <div class="main-slider__carousel">
-        <div class="main-slider__item">
-            <div class="main-slider__wrapper container-fluid">
-                <div class="">
-                    <div class="">
-                        <h2 style="font-size: 18px;">Carpet Washing Solutions</h2>
-                        <h1 style=" margin: 0;
-    font-size: 55px;
-    color: var(--floens-black2, #2b1e16);
-    font-weight: 700;
-    line-height: 1.09;
-    letter-spacing: var(--floens-letter-space-xl, -1.65px);
-    margin-bottom: 0;">We Bring Freshness <br>Back to your Carpets</h1>
-                        <p class="">
-                            Our industrial grade carpet cleaning services are designed for high traffic areas like offices, hotels, and warehouses. Using industrial machines and deep extraction technology we remove dirt, stains, and allergen.
-                        </p>
-                        <a href="{{ route('price') }}" class="main-slider__btn floens-btn">
-                            <span>Prices & Services</span>
-                            <i class="icon-right-arrow"></i>
-                        </a>
-                    </div>
-                </div>
-                <div class="main-slider__right mt-5">
-                    <div class="main-slider__image__inner ">
-                        <img src="{{ asset('assets/frontened/images/all/2.png') }}" alt="Main Slide" class="main-slider__image__one">
-                    </div>
-                </div>
-            </div>
-        </div>
+        .hero-content h1 {
+            font-size: 32px;
+        }
+
+        .hero-content p {
+            font-size: 14px;
+        }
+    }
+</style>
+
+<!-- Hero Section Start -->
+<section class="hero-section">
+    <div class="hero-bg"></div>
+
+    <div class="container hero-content">
+        <h1 class="text-white">Premium <span style="color:#2b1e16"> Carpet Cleaning</span> Services in Dubai</h1>
+        <p class="text-white">Experience expert Carpet Cleaning Dubai services with certified technicians who make your carpets fresh, clean, and hassle-free every time.</p>
+
+        <a href="{{ route('price') }}" class="hero-btn">Get Free Quote</a>
     </div>
-
-    <!-- Thumbnails Carousel (Slick Active) -->
-    <ul class="main-slider__carousel-thumbs floens-slick__carousel"
-        data-slick-options='{
-            "slidesToShow": 5,
-            "autoplay": true,
-            "autoplaySpeed": 2500,
-            "infinite": true,
-            "vertical": true,
-            "focusOnSelect": false,
-            "dots": false,
-            "arrows": false
-        }'>
-
-        <li><img src="{{ asset('assets/frontened/images/all/2.png') }}" alt="thumb 1"></li>
-        <li><img src="{{ asset('assets/frontened/images/all/12.png') }}" alt="thumb 2"></li>
-        <li><img src="{{ asset('assets/frontened/images/all/10.png') }}" alt="thumb 3"></li>
-        <li><img src="{{ asset('assets/frontened/images/all/9.png') }}" alt="thumb 4"></li>
-        <li><img src="{{ asset('assets/frontened/images/all/6.png') }}" alt="thumb 5"></li>
-        <li><img src="{{ asset('assets/frontened/images/all/11.png') }}" alt="thumb 6"></li>
-
-    </ul>
 </section>
-<!-- main slider end -->
+<!-- Hero Section End -->
+
+

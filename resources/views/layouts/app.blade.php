@@ -23,5 +23,13 @@
 
    @include('layouts.footer_scripts')
    
+  <a href="https://api.whatsapp.com/send/?phone=971581964671"
+   class="floating-whatsapp"
+   target="_blank"
+   aria-label="Chat on WhatsApp">
+    <i class="fab fa-whatsapp"></i>
+</a>
+
+
 </body>
 </html>

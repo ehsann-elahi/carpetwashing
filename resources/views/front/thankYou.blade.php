@@ -7,8 +7,8 @@
 @section('og:description',
     'Your request has been received! Thank you for trusting CarpetCleaner.AE for professional
     carpet and rug Washing in Dubai & Abu Dhabi. We’ll be in touch soon!')
-@section('og:url', 'https://carpetcleaner.ae/thank-you')
-@section('canonical', 'https://carpetcleaner.ae/thank-you')
+@section('og:url', 'https://carpetcleaner.ae/thank-you/')
+@section('canonical', rtrim(url()->current(), '/') . '/')
 
 @section('styles')
 
@@ -77,7 +77,7 @@
                         <div class="single-offers">
                             <div class="offers-caption">
                                 <div class="cat-icon" data-aos="fade-up" data-aos-delay="100">
-                                    <img src="{{ asset('/assets/front/img/icon/offers-icon1.png') }}" alt=""
+                                    <img src="{{ asset('/assets/frontened/images/icon/order-confirm-tick.png') }}" alt=""
                                         id="iconImg" class="animate-image">
                                 </div>
                                 <div class="cat-cap" data-aos="fade-up" data-aos-delay="100">

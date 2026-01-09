@@ -1,12 +1,11 @@
 @extends('layouts.app')
-@section('title', 'About Us - Expert Carpet Washing Services in Dubai & Abu Dhabi')
+@section('title', 'About Us | Carpet Washing Dubai & Abu Dhabi')
 @section('description',
-    'Discover our commitment to quality carpet and rug Washing in Dubai & Abu Dhabi. With expert
-    care, eco-friendly solutions, and years of experience, we ensure spotless results.')
-@section('og:title', 'Professional Carpet Washing Service in Dubai & Abu Dhabi')
-@section('og:description','Discover our commitment to quality carpet and rug Washing in Dubai & Abu Dhabi. With expert care, eco-friendly solutions, and years of experience, we ensure spotless results.')
-@section('og:url', 'https://carpetwashing.ae/about-us')
-@section('canonical', 'https://carpetwashing.ae/about-us')
+    'Trusted carpet cleaning in Dubai & Abu Dhabi. Eco-friendly solutions, skilled team, free pickup & delivery, affordable rates, and satisfaction guaranteed.')
+@section('og:title', 'About Us | Carpet Washing Dubai & Abu Dhabi')
+@section('og:description','Trusted carpet cleaning in Dubai & Abu Dhabi. Eco-friendly solutions, skilled team, free pickup & delivery, affordable rates, and satisfaction guaranteed.')
+@section('og:url', 'https://carpetwashing.ae/about-us/')
+@section('canonical', rtrim(url()->current(), '/') . '/')
 @section('content')
     <style>
         .image-fade-left {
@@ -28,23 +27,14 @@
 }  
     </style>
 
-    <body class="custom-cursor">
-
-        <div class="custom-cursor__cursor"></div>
-        <div class="custom-cursor__cursor-two"></div>
-
-        <div class="preloader">
-            <div class="preloader__image" style="background-image: url(assets/frontened/images/loader.png);"></div>
-        </div>
-        <!-- /.preloader -->
-        <div class="page-wrapper">
+  
 
 
 
             <section class="page-header">
 
                 <div class="page-header__bg image-fade-left"
-                    style="background-image: url('assets/frontened/images/all/bg-2.jpg');"></div>
+                    style="background-image: url('assets/frontened/images/all/carpet-washing-dubai.webp');"></div>
                 <!-- /.page-header__bg -->
                 <div class="container">
                     <h2 class="text-start text-white mt-4" style="font-size: 16px">Professional Carpet Washing</h2>
@@ -64,7 +54,7 @@
 
             <div class="container my-4">
                 <div class="work-process__bg"
-                    style="background-image: url('assets/frontened/images/backgrounds/work-process-bg-1.png');"></div>
+                    style="background-image: url('assets/frontened/images/backgrounds/work-process-bg-01.png');"></div>
 
 
 
@@ -79,19 +69,18 @@
                 </p>
                 <h3 class="page-header__title text-black text-center mb-1 sec-title__title">Why Choose Carpet Cleaner?</h3>
                 <ul class="text-left text-black mt-3">
-                    <li><strong>Powerful Washing Technology –</strong> We use modern equipment for deep
+                    <li><strong>Powerful Cleaning Technology –</strong> We use modern equipment for deep
                         Washing, making spotless carpets every time.</li>
                     <li><strong>Trained & Experienced Team – </strong>Our experts handle all carpet
-                        types, from delicate Persian rugs to heavy duty office carpets.
+                        types, from delicate Persian rugs to heavy-duty office carpets.
                     </li>
                     <li><strong>Safe & Eco-Friendly Solutions – </strong>We use non toxic, pet and child
                         friendly products for a healthy living space.
                     </li>
                     <li><strong>Convenient Service –</strong> Choose on-site Washing or enjoy free
-                        pickup and delivery for deep Washing at our facility.
+                        pickup and delivery for deep cleaning at our facility.
                     </li>
-                    <li><strong>Affordable & Transparent Pricing – </strong>No extra charges, just great
-                        service at fair prices.
+                    <li><strong>Affordable & Transparent Pricing – </strong>No hidden charges, just great service at fair prices.
                     </li>
                     <li><strong>Satisfaction Guaranteed – </strong>We promise excellent results, or we
                         will make it right.
@@ -103,7 +92,7 @@
             </section>
             <section class="work-process work-process--two section-space-two">
                 <div class="work-process__bg"
-                    style="background-image: url('assets/frontened/images/backgrounds/work-process-bg-1.png');"></div>
+                    style="background-image: url('assets/frontened/images/backgrounds/work-process-bg-01.png');"></div>
                 <!-- /.work-process__bg -->
                 <div class="work-process__container-top container">
                     <div class="sec-title sec-title--center">
@@ -121,7 +110,7 @@
                             <div class="work-process__item work-process__item--one">
                                 <div class="work-process__image">
                                     <div class="work-process__image__inner">
-                                        <img src="{{ asset('assets/frontened/images/all/user.png') }}" alt="Color Board">
+                                        <img src="{{ asset('/assets/frontened/images/all/carpet-cleaning-step1.webp') }}" alt="Color Board">
                                     </div><!-- /.work-process__image__inner -->
                                 </div><!-- /.work-process__image -->
                                 <div class="work-process__content">
@@ -135,7 +124,7 @@
                             <div class="work-process__item work-process__item--two">
                                 <div class="work-process__image">
                                     <div class="work-process__image__inner">
-                                        <img src="{{ asset('assets/frontened/images/all/serv1.png') }}" alt="Dimension">
+                                        <img src="{{ asset('/assets/frontened/images/all/carpet-washing-service-01.webp') }}" alt="Dimension">
                                     </div><!-- /.work-process__image__inner -->
                                 </div><!-- /.work-process__image -->
                                 <div class="work-process__content">
@@ -148,12 +137,12 @@
                             <div class="work-process__item work-process__item--three">
                                 <div class="work-process__image">
                                     <div class="work-process__image__inner">
-                                        <img src="{{ asset('assets/frontened/images/all/proc1.jpg') }}"
+                                        <img src="{{ asset('/assets/frontened/images/all/carpet-washing-projects-02.webp') }}"
                                             alt="Installation">
                                     </div><!-- /.work-process__image__inner -->
                                 </div><!-- /.work-process__image -->
                                 <div class="work-process__content">
-                                    <h4 class="work-process__title">Deep Washing / Extraction</h4>
+                                    <h4 class="work-process__title">deep cleaning / Extraction</h4>
                                     <!-- /.work-process__title -->
                                     <span class="work-process__step">step 03</span><!-- /.work-process__step -->
                                 </div><!-- /.work-process__content -->
@@ -163,7 +152,7 @@
                             <div class="work-process__item work-process__item--four">
                                 <div class="work-process__image">
                                     <div class="work-process__image__inner">
-                                        <img src="{{ asset('assets/frontened/images/all/sli-1 (3).jpeg') }}"
+                                        <img src="{{ asset('/assets/frontened/images/all/carpet-washing-process-04.webp') }}"
                                             alt="Finishing">
                                     </div><!-- /.work-process__image__inner -->
                                 </div><!-- /.work-process__image -->
@@ -175,13 +164,13 @@
                             </div><!-- /.work-process__item -->
                         </div><!-- /.col-lg-3 col-sm-6 -->
                     </div><!-- /.row frontened/-->
-                    <img src="{{ asset('assets/frontened/images/shapes/work-process-shape-1-3.png') }}"
+                    <img src="{{ asset('/assets/frontened/images/shapes/work-process-shape-1-03.png') }}"
                         alt="work-process-shape" class="work-process__shape-three">
                 </div><!-- /.container -->
                 <div class="work-process__shapes">
-                    <img src="{{ asset('assets/frontened/images/shapes/work-process-shape-1-1.png') }}"
+                    <img src="{{ asset('/assets/frontened/images/shapes/work-process-shape-1-01.png') }}"
                         alt="work-process-shape" class="work-process__shape-one">
-                    <img src="{{ asset('assets/frontened/images/shapes/work-process-shape-1-2.png') }}"
+                    <img src="{{ asset('/assets/frontened/images/shapes/work-process-shape-1-02.png') }}"
                         alt="work-process-shape" class="work-process__shape-two">
                 </div><!-- /.work-process__shapes -->
             </section><!-- /.work-process section-space-two -->
@@ -192,18 +181,18 @@
                         <div class="col-lg-6 wow fadeInLeft" data-wow-duration="1500ms">
                             <div class="reliable-one__images">
                                 <div class="reliable-one__image">
-                                    <img src="{{ asset('assets/frontened/images/all/sli-1 (1).jpeg') }}" alt="reliable"
+                                    <img src="{{ asset('/assets/frontened/images/all/carpet-about-02.webp') }}" alt="reliable"
                                         class="reliable-one__image__one">
                                     <div class="reliable-one__image__inner">
-                                        <img src="{{ asset('assets/frontened/images/all/sli-1 (5).jpeg') }}" alt="reliable"
+                                        <img src="{{ asset('/assets/frontened/images/all/carpet-about-service.webp') }}" alt="reliable"
                                             class="reliable-one__image__two">
-                                        <img src="{{ asset('assets/frontened/images/all/about1.jpg') }}" height="150px"
+                                        <img src="{{ asset('/assets/frontened/images/all/carpet-boy-01.webp') }}" height="150px"
                                             alt="reliable" class="reliable-one__image__three">
                                     </div><!-- /.reliable-one__image__inner -->
                                     <div class="experience reliable-one__experience">
                                         <div class="experience__inner">
                                             <h3 class="experience__year"
-                                                style="background-image: url('assets/frontened/images/shapes/reliable-shape-1-1.png');">
+                                                style="background-image: url('assets/frontened/images/shapes/reliable-shape-1-01.png');">
                                                 9
                                             </h3>
                                             <!-- /.experience__year -->
@@ -261,7 +250,7 @@
             </section><!-- /.reliable-one section-space-bottom -->
 
             <section class="team-one team-one--about section-space-two" id="team">
-                <div class="team-one__bg" style="background-image: url('assets/images/backgrounds/team-bg-1-1.png');">
+                <div class="team-one__bg" style="background-image: url('assets/images/backgrounds/team-bg-1-01.png');">
                 </div><!-- /.team-one__bg -->
                 <div class="container">
                     <div class="team-one__top">
@@ -300,9 +289,5 @@
 
 
 
-        </div><!-- /.page-wrapper -->
 
-
-
-    </body>
 @endsection

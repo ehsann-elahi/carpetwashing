@@ -1,16 +1,13 @@
 @extends('layouts.app')
-@section('title', 'Best Carpet Washing Service in Dubai & Abu Dhabi')
+@section('title', 'Carpet Cleaning Dubai Services | Carpet Washing')
 @section('description',
-'We are a professional carpetWashing company that offers both residential and commercial
-Washing at affordable rates. Free pickup &amp; delivery in Dubai & Abu Dhabi.')
-@section('og:title', 'Professional Carpet Washing Service in Dubai & Abu Dhabi')
+'Expert carpet cleaning Dubai by Carpet Washing. Deep wash, stain removal & sanitization with free pickup & delivery.')
+@section('og:title', 'Carpet Cleaning Dubai Services | Carpet Washing')
 @section('og:description',
-'We are a professional carpet Washing company that offers both residential and commercial
-Washing at affordable rates. Free pickup &amp; delivery in Dubai & Abu Dhabi.')
-@section('og:url', 'https://carpetwashing.ae')
-@section('canonical', 'https://carpetwashing.ae/')
-@section('content')
-@include('layouts.sidebar')
+'Expert carpet cleaning Dubai by Carpet Washing. Deep wash, stain removal & sanitization with free pickup & delivery.')
+@section('og:url', 'https://carpetwashing.ae/')
+@section('canonical', rtrim(url()->current(), '/') . '/')
+@section('styles')
 <style>
     .product__item {
         border-radius: 20px;
@@ -101,7 +98,7 @@ Washing at affordable rates. Free pickup &amp; delivery in Dubai & Abu Dhabi.')
         justify-content: center;
         text-decoration: none;
         height: 100px;
-        width: 180px;
+        width: 90px;
         transition: transform 0.3s ease;
     }
 
@@ -151,6 +148,72 @@ Washing at affordable rates. Free pickup &amp; delivery in Dubai & Abu Dhabi.')
         font-size: 40px;
     }
 
+    .trust-strip {
+        background-color: #FBFAF8;
+        padding: 25px 0;
+        border-bottom: 1px solid #eaeaea;
+    }
+
+    /* Desktop */
+    .trust-flex {
+        display: flex;
+        justify-content: center;
+        gap: 80px;
+    }
+
+    /* Trust item */
+    .trust-item {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-size: 15px;
+        font-weight: 700;
+        color: #c78b5d;
+    }
+
+    .trust-item i {
+        font-size: 20px;
+        color: #c78b5d;
+    }
+
+    /* 🔽 Mobile & Tablet */
+    @media (max-width: 768px) {
+        .trust-flex {
+            flex-wrap: wrap;
+            gap: 20px;
+            padding: 0 15px;
+        }
+
+        .trust-item {
+            width: 100%;
+            justify-content: center;
+            font-size: 14px;
+            text-align: center;
+        }
+
+        .trust-item i {
+            font-size: 18px;
+        }
+    }
+
+    /* 🔽 Small Mobile */
+    @media (max-width: 480px) {
+        .trust-strip {
+            padding: 18px 0;
+        }
+
+        .trust-item {
+            font-size: 13px;
+            gap: 8px;
+        }
+
+        .trust-item i {
+            font-size: 16px;
+        }
+    }
+
+
+
     /* Responsive: Tablets and below */
     @media (max-width: 768px) {
         .partner-logo {
@@ -181,9 +244,20 @@ Washing at affordable rates. Free pickup &amp; delivery in Dubai & Abu Dhabi.')
             text-align: center;
         }
 
+        .logo-icon {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0 auto;
+            /* horizontal center */
+            text-align: center;
+        }
+
         .logo-icon i.green-icon {
             margin-top: 5px;
+            font-size: 32px;
         }
+
 
         .logo-text .green,
         .logo-text .black {
@@ -209,36 +283,151 @@ Washing at affordable rates. Free pickup &amp; delivery in Dubai & Abu Dhabi.')
         filter: invert(1);
         content: url("data:image/svg+xml; base64,PHN2ZyB2ZXJzaW9uPSIxLjIiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgdmlld0JveD0iMCAwIDEwMDAgODcwIiB3aWR0aD0iMTAwMCIgaGVpZ2h0PSI4NzAiPgoJPHRpdGxlPkxheWVyIGNvcHk8L3RpdGxlPgoJPHN0eWxlPgoJCS5zMCB7IGZpbGw6ICMwMDAwMDAgfSAKCTwvc3R5bGU+Cgk8cGF0aCBpZD0iTGF5ZXIgY29weSIgY2xhc3M9InMwIiBkPSJtODguMyAxYzAuNCAwLjYgMi42IDMuMyA0LjcgNS45IDE1LjMgMTguMiAyNi44IDQ3LjggMzMgODUuMSA0LjEgMjQuNSA0LjMgMzIuMiA0LjMgMTI1LjZ2ODdoLTQxLjhjLTM4LjIgMC00Mi42LTAuMi01MC4xLTEuNy0xMS44LTIuNS0yNC05LjItMzIuMi0xNy44LTYuNS02LjktNi4zLTcuMy01LjkgMTMuNiAwLjUgMTcuMyAwLjcgMTkuMiAzLjIgMjguNiA0IDE0LjkgOS41IDI2IDE3LjggMzUuOSAxMS4zIDEzLjYgMjIuOCAyMS4yIDM5LjIgMjYuMyAzLjUgMSAxMC45IDEuNCAzNy4xIDEuNmwzMi43IDAuNXY0My4zIDQzLjRsLTQ2LjEtMC4zLTQ2LjMtMC4zLTgtMy4yYy05LjUtMy44LTEzLjgtNi42LTIzLjEtMTQuOWwtNi44LTYuMSAwLjQgMTkuMWMwLjUgMTcuNyAwLjYgMTkuNyAzLjEgMjguNyA4LjcgMzEuOCAyOS43IDU0LjUgNTcuNCA2MS45IDYuOSAxLjkgOS42IDIgMzguNSAyLjRsMzAuOSAwLjR2ODkuNmMwIDU0LjEtMC4zIDk0LTAuOCAxMDAuOC0wLjUgNi4yLTIuMSAxNy44LTMuNSAyNS45LTYuNSAzNy4zLTE4LjIgNjUuNC0zNSA4My42bC0zLjQgMy43aDE2OS4xYzEwMS4xIDAgMTc2LjctMC40IDE4Ny44LTAuOSAxOS41LTEgNjMtNS4zIDcyLjgtNy40IDMuMS0wLjYgOC45LTEuNSAxMi43LTIuMSA4LjEtMS4yIDIxLjUtNCA0MC44LTguOSAyNy4yLTYuOCA1Mi0xNS4zIDc2LjMtMjYuMSA3LjYtMy40IDI5LjQtMTQuNSAzNS4yLTE4IDMuMS0xLjggNi44LTQgOC4yLTQuNyAzLjktMi4xIDEwLjQtNi4zIDE5LjktMTMuMSA0LjctMy40IDkuNC02LjcgMTAuNC03LjQgNC4yLTIuOCAxOC43LTE0LjkgMjUuMy0yMSAyNS4xLTIzLjEgNDYuMS00OC44IDYyLjQtNzYuMyAyLjMtNCA1LjMtOSA2LjYtMTEuMSAzLjMtNS42IDE2LjktMzMuNiAxOC4yLTM3LjggMC42LTEuOSAxLjQtMy45IDEuOC00LjMgMi42LTMuNCAxNy42LTUwLjYgMTkuNC02MC45IDAuNi0zLjMgMC45LTMuOCAzLjQtNC4zIDEuNi0wLjMgMjQuOS0wLjMgNTEuOC0wLjEgNTMuOCAwLjQgNTMuOCAwLjQgNjUuNyA1LjkgNi43IDMuMSA4LjcgNC41IDE2LjEgMTEuMiA5LjcgOC43IDguOCAxMC4xIDguMi0xMS43LTAuNC0xMi44LTAuOS0yMC43LTEuOC0yMy45LTMuNC0xMi4zLTQuMi0xNC45LTcuMi0yMS4xLTkuOC0yMS40LTI2LjItMzYuNy00Ny4yLTQ0bC04LjItMy0zMy40LTAuNC0zMy4zLTAuNSAwLjQtMTEuN2MwLjQtMTUuNCAwLjQtNDUuOS0wLjEtNjEuNmwtMC40LTEyLjYgNDQuNi0wLjJjMzguMi0wLjIgNDUuMyAwIDQ5LjUgMS4xIDEyLjYgMy41IDIxLjEgOC4zIDMxLjUgMTcuOGw1LjggNS40di0xNC44YzAtMTcuNi0wLjktMjUuNC00LjUtMzctNy4xLTIzLjUtMjEuMS00MS00MS4xLTUxLjgtMTMtNy0xMy44LTcuMi01OC41LTcuNS0yNi4yLTAuMi0zOS45LTAuNi00MC42LTEuMi0wLjYtMC42LTEuMS0xLjYtMS4xLTIuNCAwLTAuOC0xLjUtNy4xLTMuNS0xMy45LTIzLjQtODIuNy02Ny4xLTE0OC40LTEzMS0xOTcuMS04LjctNi43LTMwLTIwLjgtMzguNi0yNS42LTMuMy0xLjktNi45LTMuOS03LjgtNC41LTQuMi0yLjMtMjguMy0xNC4xLTM0LjMtMTYuNi0zLjYtMS42LTguMy0zLjYtMTAuNC00LjQtMzUuMy0xNS4zLTk0LjUtMjkuOC0xMzkuNy0zNC4zLTcuNC0wLjctMTcuMi0xLjgtMjEuNy0yLjItMjAuNC0yLjMtNDguNy0yLjYtMjA5LjQtMi42LTEzNS44IDAtMTY5LjkgMC4zLTE2OS40IDF6bTMzMC43IDQzLjNjMzMuOCAyIDU0LjYgNC42IDc4LjkgMTAuNSA3NC4yIDE3LjYgMTI2LjQgNTQuOCAxNjQuMyAxMTcgMy41IDUuOCAxOC4zIDM2IDIwLjUgNDIuMSAxMC41IDI4LjMgMTUuNiA0NS4xIDIwLjEgNjcuMyAxLjEgNS40IDIuNiAxMi42IDMuMyAxNiAwLjcgMy4zIDEgNi40IDAuNyA2LjctMC41IDAuNC0xMDAuOSAwLjYtMjIzLjMgMC41bC0yMjIuNS0wLjItMC4zLTEyOC41Yy0wLjEtNzAuNiAwLTEyOS4zIDAuMy0xMzAuNGwwLjQtMS45aDcxLjFjMzkgMCA3OCAwLjQgODYuNSAwLjl6bTI5Ny41IDM1MC4zYzAuNyA0LjMgMC43IDc3LjMgMCA4MC45bC0wLjYgMi43LTIyNy41LTAuMi0yMjcuNC0wLjMtMC4yLTQyLjRjLTAuMi0yMy4zIDAtNDIuNyAwLjItNDMuMSAwLjMtMC41IDk3LjItMC44IDIyNy43LTAuOGgyMjcuMnptLTEwLjIgMTcxLjdjMC41IDEuNS0xLjkgMTMuOC02LjggMzMuOC01LjYgMjIuNS0xMy4yIDQ1LjItMjAuOSA2Mi0zLjggOC42LTEzLjMgMjcuMi0xNS42IDMwLjctMS4xIDEuNi00LjMgNi43LTcuMSAxMS4yLTE4IDI4LjItNDMuNyA1My45LTczIDcyLjktMTAuNyA2LjgtMzIuNyAxOC40LTM4LjYgMjAuMi0xLjIgMC4zLTIuNSAwLjktMyAxLjMtMC43IDAuNi05LjggNC0yMC40IDcuOC0xOS41IDYuOS01Ni42IDE0LjQtODYuNCAxNy41LTE5LjMgMS45LTIyLjQgMi05Ni43IDJoLTc2Ljl2LTEyOS43LTEyOS44bDIyMC45LTAuNGMxMjEuNS0wLjIgMjIxLjYtMC41IDIyMi40LTAuNyAwLjktMC4xIDEuOCAwLjUgMi4xIDEuMnoiLz4KPC9zdmc+");
     }
-</style>
-<div class="custom-cursor__cursor"></div>
-<div class="custom-cursor__cursor-two"></div>
 
-<div class="preloader">
-    <div class="preloader__image" style="background-image: url(assets/frontened/images/loader.png);"></div>
-</div>
-<!-- /.preloader -->
+    #reviewModal {
+        display: none;
+        position: fixed;
+        z-index: 9999;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        overflow: auto;
+        background: rgba(0, 0, 0, 0.6);
+        /* blur background */
+    }
+
+    /* Centered modal box */
+    #reviewModal .modal-content {
+        background: #fff;
+        width: 400px;
+        margin: 10% auto;
+        /* centers vertically & horizontally */
+        padding: 20px 25px;
+        border-radius: 10px;
+        text-align: center;
+        animation: popup 0.3s ease;
+    }
+
+    /* Close button */
+    #reviewModal .close {
+        float: right;
+        font-size: 24px;
+        cursor: pointer;
+        color: #333;
+    }
+
+    /* Inputs styling */
+    #reviewModal input,
+    #reviewModal select,
+    #reviewModal textarea {
+        width: 100%;
+        margin: 10px 0;
+        padding: 10px 12px;
+        border: 1px solid #ddd;
+        border-radius: 6px;
+    }
+
+    #reviewModal textarea {
+        height: 120px;
+    }
+
+    @keyframes popup {
+        from {
+            transform: scale(0.8);
+            opacity: 0;
+        }
+
+        to {
+            transform: scale(1);
+            opacity: 1;
+        }
+    }
+
+    .owl-theme .owl-nav.disabled+.owl-dots {
+        display: none !important;
+    }
+
+
+    /* Base styles (for large screens) */
+    .main-slider__item h2 {
+        font-size: 18px;
+    }
+
+    .main-slider__item h1 {
+        font-size: 55px;
+        color: var(--floens-black2, #2b1e16);
+        font-weight: 700;
+        line-height: 1.09;
+        letter-spacing: var(--floens-letter-space-xl, -1.65px);
+        margin: 0 0 0;
+    }
+
+    .main-slider__item p {
+        font-size: 16px;
+    }
+
+    @media (max-width: 768px) {
+        .main-slider__item h2 {
+
+            margin-top: 15px;
+        }
+    }
+
+    /* Responsive styles for mobile devices */
+    @media (max-width: 575.98px) {
+        .main-slider__item h2 {
+            font-size: 14px;
+            margin-top: 13px;
+        }
+
+        .main-slider__item h1 {
+            font-size: 30px;
+            letter-spacing: -0.5px;
+            line-height: 1.2;
+        }
+
+        .main-slider__item p {
+            font-size: 14px;
+        }
+    }
+</style>
+@endsection
+@section('content')
+@include('layouts.sidebar')
+
 <div class="page-wrapper">
-    <!-- about Start -->
+
+    <div class="trust-strip">
+        <div class="container trust-flex">
+            <div class="trust-item"><i class="fa-regular fa-clock"></i> Eco-Friendly</div>
+            <div class="trust-item"><i class="fa-solid fa-star"></i> 5-Star Rated</div>
+            <div class="trust-item"><i class="fa-solid fa-user-shield"></i> Expert Service</div>
+            <div class="trust-item"><i class="fa-solid fa-truck"></i> Free PickUp & Delivery</div>
+
+        </div>
+    </div>
+
     <section class="about-one section-space" id="about">
         <div class="container">
             <div class="row gutter-y-60">
                 <div class="col-lg-6 wow fadeInLeft" data-wow-duration="1500ms" data-wow-delay="00ms">
                     <div class="about-one__image-grid">
                         <div class="about-one__image">
-                            <img src="{{ asset('assets/frontened/images/all/sli-1 (2).jpeg') }}" alt="about"
+                            <img src="{{ asset('/assets/frontened/images/all/carpet-about-01.webp') }}" alt="about"
                                 class="about-one__image__one">
-                            <img src="{{ asset('assets/frontened/images/all/sli-1 (1).jpeg') }}" alt="about"
+                            <img src="{{ asset('/assets/frontened/images/all/carpet-about-02.webp') }}" alt="about"
                                 class="about-one__image__two">
                         </div><!-- /.about-one__image -->
-                        <div class="about-one__image mt-5">
-                            <img src="{{ asset('assets/frontened/images/all/about1.jpg') }}" alt="about"
+                        <div class="about-one__image">
+                            <img src="{{ asset('/assets/frontened/images/all/carpet-boy-01.webp') }}" alt="about"
                                 class="about-one__image__three">
                         </div><!-- /.about-one__image -->
                         <div class="about-one__circle-text">
                             <div class="about-one__circle-text__bg"
-                                style="background-image: url('assets/frontened/images/resources/about-award-bg.jpg');">
+                                style="background-image: url('assets/frontened/images/resources/about-award-bg-01.jpg');">
                             </div>
-                            <img src="{{ asset('assets/frontened/images/resources/about-award-symbol.png') }}"
+                            <img src="{{ asset('/assets/frontened/images/resources/about-award-symbol-01.png') }}"
                                 alt="award-symbole" class="about-one__circle-text__image">
                             <div class="about-one__curved-circle curved-circle">
                                 <!-- curved-circle start-->
@@ -266,12 +455,9 @@ Washing at affordable rates. Free pickup &amp; delivery in Dubai & Abu Dhabi.')
 
                         <div class="about-one__content__text wow fadeInUp" data-wow-duration="1500ms"
                             data-wow-delay="00ms">
-                            <h3 class="about-one__text-title">We’re providing the best quality Services in Dubai & Abu Dhabi.</h3>
+                            <h3 class="about-one__text-title">We’re providing the best quality Services in Dubai.</h3>
                             <!-- /.about-one__text-title -->
-                            <p class="main-slider__text">At our CarpetWashing we use advanvce machines and
-                                modern
-                                techniques to deliver deep, thorough results. Our professional team handles all types of rugs, including Persian and handwoven carpets.
-                                Our cleaning methods are gentle yet effective, leaving your carpets fresh, clean.</p>
+                            <p class="main-slider__text">We’re proud to deliver the best carpet cleaning services in Dubai, combining advanced machines with modern techniques for deep, thorough results. At Carpet Washing, our professional team handles all types of rugs, including Persian, silk, and handwoven carpetswith gentle yet effective methods. Every treatment is designed to restore freshness, softness, and beauty, leaving your carpets spotless and safe for your family.</p>
                             <!-- /.about-one__text -->
                         </div><!-- /.about-one__content__text -->
                         <div class="row about-one__inner-row gutter-y-40">
@@ -281,10 +467,9 @@ Washing at affordable rates. Free pickup &amp; delivery in Dubai & Abu Dhabi.')
                                         <i class="fas fa-broom"></i>
                                     </div><!-- /.about-one__service__icon -->
                                     <div class="about-one__service__content">
-                                        <h3 class="about-one__service__title">Deep Carpet Washing</h3>
+                                        <h4 class="about-one__service__title">Deep Carpet Cleaning</h4>
                                         <!-- /.about-one__service__title -->
-                                        <p class="about-one__service__text">Dust, germs, and problems with allergies are
-                                            no more!</p>
+                                        <p class="about-one__service__text">Dust, germs, and problems with allergies are no more!</p>
                                         <!-- /.about-one__service__text -->
                                     </div><!-- /.about-one__service__content -->
                                 </div><!-- /.about-one__service -->
@@ -295,10 +480,10 @@ Washing at affordable rates. Free pickup &amp; delivery in Dubai & Abu Dhabi.')
                                         <i class="fas fa-soap"></i>
                                     </div><!-- /.about-one__service__icon -->
                                     <div class="about-one__service__content">
-                                        <h3 class="about-one__service__title">Carpet Cleaner
-                                            Stain & Spot Removal</h3>
+                                        <h4 class="about-one__service__title">Carpet Cleaner
+                                            Stain & Spot Removal</h4>
                                         <!-- /.about-one__service__title -->
-                                        <p class="about-one__service__text">Have a stubborn stain? No issue! </p>
+                                        <p class="about-one__service__text">Tough stains, spills, and marks are removed with ease!</p>
                                         <!-- /.about-one__service__text -->
                                     </div><!-- /.about-one__service__content -->
                                 </div><!-- /.about-one__service -->
@@ -312,11 +497,157 @@ Washing at affordable rates. Free pickup &amp; delivery in Dubai & Abu Dhabi.')
 
     </section><!-- /.about-one section-space -->
     <!-- about End -->
+    <section class="main-slider hero-slider">
+
+        <!-- Background Image -->
+        <div class="main-slider__bg" style="background-image: url(/assets/frontened/images/all/carpet-washing-dubai.webp);"></div>
+
+        <!-- Social Icons -->
+        <!-- <div class="hero-slider__social">
+        <a href="https://facebook.com/"><i class="icon-facebook"></i><span class="sr-only">Facebook</span></a>
+        <a href="https://twitter.com/"><i class="icon-twitter"></i><span class="sr-only">Twitter</span></a>
+        <a href="https://instagram.com/"><i class="icon-instagram"></i><span class="sr-only">Instagram</span></a>
+        <a href="https://youtube.com/"><i class="icon-youtube"></i><span class="sr-only">Youtube</span></a>
+    </div> -->
+
+        <!-- Scroll Button -->
+
+
+        <!-- Static Main Image (NO Slick) -->
+        <div class="main-slider__carousel">
+            <div class="main-slider__item">
+                <div class="main-slider__wrapper container-fluid">
+                    <div class="">
+                        <div class="">
+                            <h2 style="font-size: 18px; margin-top: 20px;">Carpet Washing Solutions</h2>
+                            <h1 style=" margin: 0;
+    font-size: 50px;
+    color: var(--floens-black2, #2b1e16);
+    font-weight: 700;
+    line-height: 1.09;
+    letter-spacing: var(--floens-letter-space-xl, -1.65px);
+    margin-bottom: 0;">Best Carpet Cleaning in Dubai</h1>
+                            <p class="mt-3">
+                                Looking for carpet cleaning Dubai that delivers spotless results without the hassle? Our expert team uses advanced steam cleaning, hot water extraction, and eco‑friendly solutions to restore carpets to their original freshness. From stain removal to odor elimination, we make carpet care simple, affordable, and stress‑free for homes and offices across the city.
+                            <p>As a trusted carpet cleaning company, we offer tailored packages for every need, from budget‑friendly options to premium treatments for luxury carpets. With pickup and delivery service, guaranteed satisfaction, and long‑lasting protection, we’re the team Dubai residents rely on for carpets that look and feel brand new.</p>
+
+                            </p>
+                            <a href="{{ route('price') }}" class="main-slider__btn floens-btn">
+                                <span>Prices & Services</span>
+                                <i class="icon-right-arrow"></i>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="main-slider__right mt-5">
+                        <div class="main-slider__image__inner ">
+                            <img src="{{ asset('/assets/frontened/images/all/carpet-washing-dubai-01.webp') }}" alt="Main Slide" class="main-slider__image__one d-none d-md-block">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Thumbnails Carousel (Slick Active) -->
+        <ul class="main-slider__carousel-thumbs floens-slick__carousel"
+            data-slick-options='{
+            "slidesToShow": 5,
+            "autoplay": true,
+            "autoplaySpeed": 2500,
+            "infinite": true,
+            "vertical": true,
+            "focusOnSelect": false,
+            "dots": false,
+            "arrows": false
+        }'>
+
+            <li><img src="{{ asset('/assets/frontened/images/all/carpet-washing-dubai-01.webp') }}" alt="thumb 1"></li>
+            <li><img src="{{ asset('/assets/frontened/images/all/carpet-slider-01.webp') }}" alt="thumb 2"></li>
+            <li><img src="{{ asset('/assets/frontened/images/all/carpet-slider-02.webp') }}" alt="thumb 3"></li>
+            <li><img src="{{ asset('/assets/frontened/images/all/carpet-slider-03.webp') }}" alt="thumb 4"></li>
+            <li><img src="{{ asset('/assets/frontened/images/all/carpet-slider-04.webp') }}" alt="thumb 5"></li>
+            <li><img src="{{ asset('/assets/frontened/images/all/carpet-slider-05.webp') }}" alt="thumb 6"></li>
+
+        </ul>
+    </section>
+    <section class="contact-one section-space">
+
+        <div class="container">
+            <div class="row gutter-y-40">
+                <div class="col-lg-6">
+                    <div class="contact-one__content">
+                        <div class="sec-title sec-title--border">
+
+                            <h6 class="sec-title__tagline">Choose Us</h6><!-- /.sec-title__tagline -->
+
+                            <h3 class="sec-title__title">Why Choose Us</h3>
+                            <!-- /.sec-title__title -->
+                        </div><!-- /.sec-title -->
+
+
+                        <p class="contact-one__text">When it comes to carpet cleaning in Dubai, we stand out for our commitment to quality, affordability, and care. Our team combines advanced cleaning technology with eco‑friendly solutions to deliver spotless carpets every time.</p><!-- /.contact-one__text -->
+
+                        <ul class="list-unstyled service-details__list">
+                            <li>
+                                <span class="icon-check"></span>
+                                Expertise you can trust – Specialists in Persian, luxury, and everyday carpets
+                            </li>
+                            <li>
+                                <span class="icon-check"></span>
+                                Affordable packages – Options for every budget, including cheap carpet cleaning in Dubai
+                            </li>
+                            <li>
+                                <span class="icon-check"></span>
+                                Professional service – Friendly team, reliable pickup & delivery, guaranteed satisfaction
+                            </li>
+                            <li>
+                                <span class="icon-check"></span>
+                                Advanced methods – Hot water extraction, steam cleaning, and safe detergents for deep results
+                            </li>
+                            <li>
+                                <span class="icon-check"></span>
+                                Proven results – Hundreds of happy clients every month, known for the best carpet cleaning in Dubai
+                            </li>
+                        </ul><!-- /.list-unstyled team-details__list -->
+
+                    </div><!-- /.contact-one__content -->
+                </div><!-- /.col-xl-6 -->
+                <div class="col-lg-6">
+
+                    <form class="contact-one__form contact-form-validated form-one wow fadeInUp"
+                        action="{{ route('contact.store') }}" method="POST">
+                        @csrf
+
+                        <div class="contact-one__form__top">
+                            <h2 class="contact-one__form__title">Get In Touch With Us And Enjoy <br>
+                                Top-Notch Support</h2><!-- /.contact-one__form__title -->
+                        </div><!-- /.contact-one__form__top -->
+                        <div class="form-one__group form-one__group--grid">
+                            <div class="form-one__control form-one__control--input form-one__control--full">
+                                <input type="text" name="name" placeholder="Your name">
+                            </div><!-- /.form-one__control form-one__control--full -->
+                            <div class="form-one__control form-one__control--full">
+                                <input type="email" name="email" placeholder="your email">
+                            </div><!-- /.form-one__control form-one__control--full -->
+                            <div class="form-one__control form-one__control--mesgae form-one__control--full">
+                                <textarea name="message" placeholder="Write message"></textarea><!-- /# -->
+                            </div><!-- /.form-one__control -->
+                            <div class="form-one__control form-one__control--full">
+                                <button type="submit" class="floens-btn">
+                                    <span>send message</span>
+                                    <i class="icon-right-arrow"></i>
+                                </button>
+                            </div><!-- /.form-one__control -->
+                        </div><!-- /.form-one__group -->
+                    </form>
+                </div><!-- /.col-xl-6 -->
+            </div><!-- /.row -->
+        </div><!-- /.container -->
+    </section><!-- /.contact-one section-space -->
 
     <!-- services start -->
     <section class="services-one">
         <div class="services-one__bg"
-            style="background-image: url(assets/frontened/images/backgrounds/services-bg-1.png);"></div>
+            style="background-image: url(/assets/frontened/images/backgrounds/services-bg-01.png);"></div>
         <!-- /.services-one__bg -->
         <div class="container">
             <div class="services-one__top">
@@ -326,7 +657,7 @@ Washing at affordable rates. Free pickup &amp; delivery in Dubai & Abu Dhabi.')
 
                             <h6 class="sec-title__tagline">services</h6><!-- /.sec-title__tagline -->
 
-                            <h3 class="sec-title__title">We Provides Best Carpet Washing Services in Dubai</h3>
+                            <h2 class="sec-title__title">We Provides Best Carpet Washing Services in Dubai</h2>
                             <!-- /.sec-title__title -->
                         </div><!-- /.sec-title -->
 
@@ -408,7 +739,7 @@ Washing at affordable rates. Free pickup &amp; delivery in Dubai & Abu Dhabi.')
                         <div class="service-card__bg"></div><!-- /.service-card__bg -->
                         <div class="service-card__top">
                             <div class="service-card__image">
-                                <img src="{{ asset('assets/frontened/images/all/serv1.png') }}"
+                                <img src="{{ asset('/assets/frontened/images/all/carpet-washing-service-01.webp') }}"
                                     alt="Tiling & concrete">
                             </div><!-- /.service-card__image -->
                             <div class="service-card__icon">
@@ -435,7 +766,7 @@ Washing at affordable rates. Free pickup &amp; delivery in Dubai & Abu Dhabi.')
                         <div class="service-card__bg"></div><!-- /.service-card__bg -->
                         <div class="service-card__top">
                             <div class="service-card__image">
-                                <img src="{{ asset('assets/frontened/images/all/serv2.png') }}" alt="Oak Flooring">
+                                <img src="{{ asset('/assets/frontened/images/all/carpet-washing-service-02.webp') }}" alt="Oak Flooring">
                             </div><!-- /.service-card__image -->
                             <div class="service-card__icon">
                                 <span class="icon-stones"></span>
@@ -463,7 +794,7 @@ Washing at affordable rates. Free pickup &amp; delivery in Dubai & Abu Dhabi.')
                         <div class="service-card__bg"></div><!-- /.service-card__bg -->
                         <div class="service-card__top">
                             <div class="service-card__image">
-                                <img src="{{ asset('assets/frontened/images/all/serv3.png') }}" alt="Vinyl Plank">
+                                <img src="{{ asset('/assets/frontened/images/all/carpet-washing-service-03.webp') }}" alt="Vinyl Plank">
                             </div><!-- /.service-card__image -->
                             <div class="service-card__icon">
                                 <span class="icon-tiles"></span>
@@ -488,7 +819,7 @@ Washing at affordable rates. Free pickup &amp; delivery in Dubai & Abu Dhabi.')
                         <div class="service-card__bg"></div><!-- /.service-card__bg -->
                         <div class="service-card__top">
                             <div class="service-card__image">
-                                <img src="{{ asset('assets/frontened/images/all/serv4.png') }}"
+                                <img src="{{ asset('/assets/frontened/images/all/carpet-washing-service-04.webp') }}"
                                     alt="Industrial Flooring">
                             </div><!-- /.service-card__image -->
                             <div class="service-card__icon">
@@ -516,7 +847,7 @@ Washing at affordable rates. Free pickup &amp; delivery in Dubai & Abu Dhabi.')
                         <div class="service-card__bg"></div><!-- /.service-card__bg -->
                         <div class="service-card__top">
                             <div class="service-card__image">
-                                <img src="assets/frontened/images/all/service5.webp" alt="Carpets & Rugs">
+                                <img src="{{asset ('assets/frontened/images/all/carpet-washing-service-05.webp')}}" alt="Carpets & Rugs">
                             </div><!-- /.service-card__image -->
                             <div class="service-card__icon">
                                 <span class="icon-carpet"></span>
@@ -552,14 +883,14 @@ Washing at affordable rates. Free pickup &amp; delivery in Dubai & Abu Dhabi.')
         <div class="container">
             <div class="services-one__info__inner">
                 <div class="services-one__info__bg"
-                    style="background-image: url(assets/frontened/images/all/p1.jpg);"></div>
+                    style="background-image: url(/assets/frontened/images/all/carpets-industry-bg.webp);"></div>
                 <!-- /.services-one__info__bg -->
                 <div class="row gutter-y-40 align-items-center">
                     <div class="col-lg-6">
                         <div class="services-one__info__left">
-                            <h3 class="services-one__info__title">Get a Professional Carpet Cleaning Service</h3>
+                            <h2 class="services-one__info__title">Get a Professional Carpet Cleaning Dubai Service</h2>
                             <!-- /.services-one__info__title -->
-                            <p class="services-one__info__text">When I started my CarpetWashing Company I tried to handle everything myself marketing, legal paperwork and even website design. The right professional services transform your business from a constant struggle into a well-oiled machine.</p>
+                            <p class="services-one__info__text text-white">When I started my Carpet Washing Company I tried to handle everything myself marketing, legal paper work and even website design. The right professional services transform your business from a constant struggle into a well-oiled machine.</p>
                             <!-- /.services-one__info__text -->
                         </div><!-- /.services-one__info__left -->
                     </div><!-- /.col-lg-6 -->
@@ -567,10 +898,10 @@ Washing at affordable rates. Free pickup &amp; delivery in Dubai & Abu Dhabi.')
                         <div class="services-one__info__right">
                             <div class="services-one__info__right__inner">
                                 <div class="services-one__info__icon">
-                                    <span class="icon-telephone"></span>
+                                    <span class="fa-brands fa-whatsapp"></span>
                                 </div><!-- /.services-one__info__icon -->
                                 <a href="https://wa.me/971581964671?text=Hi! Can I ask to schedule a carpet Washing service"
-                                    class="services-one__info__number">+971 52 541 2617</a>
+                                    class="services-one__info__number">+971 58 196 4671</a>
                                 <!-- /.services-one__info__number -->
                             </div><!-- /.services-one__info__right__inner -->
                         </div><!-- /.services-one__info__right -->
@@ -583,199 +914,74 @@ Washing at affordable rates. Free pickup &amp; delivery in Dubai & Abu Dhabi.')
     </section><!-- /.services-one__info -->
     <!-- services info end -->
 
-    <!-- offer start -->
-    <section class="offer-one section-space-two" id="offer">
-        <div class="container">
-            <div class="offer-one__top">
-                <div class="row gutter-y-40 align-items-center">
-                    <div class="col-lg-8">
-                        <div class="sec-title @@extraClassName">
+    <section class="pricing-page section-space">
+        <h2 class="page-header__title text-black text-center mb-1">Our Pricing</h2>
+        <p class="text-black text-center mt-2 mb-5">
+            Professional carpet cleaning services in Dubai with transparent pricing, trusted quality, and reliable results.
+        </p>
 
-                            <h6 class="sec-title__tagline">Pricing</h6><!-- /.sec-title__tagline -->
+        <div class="container-fluid" style="width: 90% ">
+            <div class="row">
+                @foreach ($pricing as $price)
+                <div class="col-md-6 col-lg-3 py-3">
+                    <div class="pricing-card w-100 d-flex flex-column h-100" style="min-height: 100%;">
 
-                            <h3 class="sec-title__title">Best Prices for Persian Carpet Cleaning</h3>
-                            <!-- /.sec-title__title -->
-                        </div><!-- /.sec-title -->
+                        <div class="pricing-card__top">
+                            <div class="pricing-card__top__content">
+                                <h3 class="pricing-card__title">{{ $price->name }}</h3>
+                                <h4 class="pricing-card__price sec-title__title">
 
-
-                    </div><!-- /.col-lg-8 -->
-                    <div class="col-lg-4">
-                        <div class="offer-one__top__text">
-                            <p class="offer-one__text">Finding a CarpetWashing service that combines real expertise with affordable pricing is not easy until now. At CarpetWashing we believe your carpets deserve the same level of care as any luxury item in your home.</p>
-                            <!-- /.offer-one__text -->
-                        </div><!-- /.offer-one__top__text -->
-                    </div><!-- /.col-lg-4 -->
-                </div><!-- /.row -->
-            </div><!-- /.offer-one__top -->
-
-            <div class="offer-one__main-tab-box tabs-box">
-                <div class="offer-one__main-tab-box__bg"
-                    style="background-image: url(assets/frontened/images/all/bg3.jpg);"></div>
-                <!-- /.offer-one__main-tab-box__bg -->
-                <div class="tab-box-buttons wow fadeInLeft" data-wow-delay="00ms" data-wow-duration="1500ms">
-                    <ul class="tab-buttons">
-                        <li data-tab="#ModernTiels" class="tab-btn active-btn">
-                            <button type="button" style="font-size: 23px" class="tab-btn__inner">Deep Carpet
-                                Washing <span class="tab-btn__icon icon-right-arrow"></span></button>
-                        </li>
-                        <li data-tab="#FloorRemoval" class="tab-btn">
-                            <button type="button" style="font-size: 23px" class="tab-btn__inner">Persian Carpet
-                                Washing <span class="tab-btn__icon icon-right-arrow"></span></button>
-                        </li>
-                        <li data-tab="#WoodFloorRepair" class="tab-btn">
-                            <button type="button" style="font-size: 23px" class="tab-btn__inner">Repair &
-                                Restoration<span class="tab-btn__icon icon-right-arrow"></span></button>
-                        </li>
-                        <li data-tab="#KitchenStripOuts" class="tab-btn">
-                            <button type="button" style="font-size: 23px" class="tab-btn__inner">Rug Washing
-                                Services<span class="tab-btn__icon icon-right-arrow"></span></button>
-                        </li>
-                    </ul><!-- /.tab-buttons -->
-                </div><!-- /.tab-box-buttons -->
-                <div class="tabs-content wow fadeInRight" data-wow-delay="200ms" data-wow-duration="1500ms">
-                    <div class="tab active-tab fadeInUp animated" data-wow-delay="200ms" id="ModernTiels"
-                        style="display: block;">
-                        <div class="offer-one__service">
-                            <div class="offer-one__service__image">
-                                <img src="{{ asset('assets/frontened/images/all/serv1.png') }}"
-                                    alt="offer-service">
-                                <div class="offer-one__service__shape offer-one__service__shape--one"></div>
-                                <!-- /.offer-one__service__shape -->
-                                <div class="offer-one__service__shape offer-one__service__shape--two"></div>
-                                <!-- /.offer-one__service__shape -->
-                            </div><!-- /.offer-one__service__image -->
-                            <div class="offer-one__service__content">
-                                <h3 class="offer-one__service__title">Deep Carpet Washing</h3>
-                                <!-- /.offer-one__service__title -->
-                                <p class="offer-one__service__text">Delivering thorough, deep Washing for carpets with
-                                    advanced technology,
-                                    leaving them spotless and refreshed.</p>
-                                <!-- /.offer-one__service__text -->
-                                <ul class="offer-one__service__list">
-                                    <li>
-                                        <span class="fas fa-money-bill"></span><img class="aed">20 /sq.Meter
-
-                                    </li>
-                                    <li>
-                                        <a href="{{ route('booking') }}" class="floens-btn reliable-one__btn">
-                                            <span>Book Now</span>
-                                            <i class="icon-right-arrow"></i>
-                                        </a>
+                                    {{-- OLD PRICE (if exists) --}}
+                                    @if(!is_null($price->old_price))
+                                    <span style="text-decoration: line-through; color: #888; font-size: 14px;">
+                                        AED {{ number_format($price->old_price, 0) }}
+                                    </span>
+                                    @endif
 
 
-                                    </li>
-                                </ul><!-- /.offer-one__service__list -->
-                            </div><!-- /.offer-one__service__content -->
-                        </div><!-- /.offer-one__service -->
-                    </div><!-- /.modern-tiels-tab -->
-                    <div class="tab fadeInUp animated" data-wow-delay="200ms" id="FloorRemoval">
-                        <div class="offer-one__service">
-                            <div class="offer-one__service__image">
-                                <img src="{{ asset('assets/frontened/images/all/service5.webp') }}"
-                                    alt="offer-service">
-                                <div class="offer-one__service__shape offer-one__service__shape--one"></div>
-                                <!-- /.offer-one__service__shape -->
-                                <div class="offer-one__service__shape offer-one__service__shape--two"></div>
-                                <!-- /.offer-one__service__shape -->
-                            </div><!-- /.offer-one__service__image -->
-                            <div class="offer-one__service__content">
-                                <h3 class="offer-one__service__title">PERSIAN CARPET Washing</h3>
-                                <!-- /.offer-one__service__title -->
-                                <p class="offer-one__service__text">Specialized in removing tough stains and spots,
-                                    restoring your carpets
-                                    to their original beauty.</p>
-                                <!-- /.offer-one__service__text -->
-                                <ul class="offer-one__service__list">
-                                    <li>
-                                        <span class="fas fa-money-bill"></span><img class="aed">150 /sq.Meter
+                                    {{-- NEW PRICE --}}
+                                    <span class="price" style="margin-left: 5px;">
+                                        <sup><img class="aed"></sup>
+                                        <span class="number">{{ number_format($price->price, 0) }}</span>
+                                        <sub>/Sq.meter</sub>
+                                    </span>
 
-                                    </li>
-                                    <li>
-                                        <a href="{{ route('booking') }}" class="floens-btn reliable-one__btn">
-                                            <span>Book Now</span>
-                                            <i class="icon-right-arrow"></i>
-                                        </a>
+                                </h4>
 
 
-                                    </li>
-                                </ul><!-- /.offer-one__service__list -->
-                            </div><!-- /.offer-one__service__content -->
-                        </div><!-- /.offer-one__service -->
-                    </div><!-- /.floor-removal-tab -->
-                    <div class="tab fadeInUp animated" data-wow-delay="200ms" id="KitchenStripOuts">
-                        <div class="offer-one__service">
-                            <div class="offer-one__service__image">
-                                <img src="{{ asset('assets/frontened/images/all/serv2.png') }}"
-                                    alt="offer-service">
-                                <div class="offer-one__service__shape offer-one__service__shape--one"></div>
-                                <!-- /.offer-one__service__shape -->
-                                <div class="offer-one__service__shape offer-one__service__shape--two"></div>
-                                <!-- /.offer-one__service__shape -->
-                            </div><!-- /.offer-one__service__image -->
-                            <div class="offer-one__service__content">
-                                <h3 class="offer-one__service__title">RUG Washing SERVICES</h3>
-                                <!-- /.offer-one__service__title -->
-                                <p class="offer-one__service__text">Eliminating odors and sanitizing carpets for a
-                                    cleaner, healthier environment.</p>
-                                <!-- /.offer-one__service__text -->
-                                <ul class="offer-one__service__list">
-                                    <li>
-                                        <span class="fas fa-money-bill"></span><img class="aed">20 /sq.Meter
-
-                                    </li>
-                                    <li>
-                                        <a href="{{ route('booking') }}" class="floens-btn reliable-one__btn">
-                                            <span>Book Now</span>
-                                            <i class="icon-right-arrow"></i>
-                                        </a>
+                            </div>
+                            <div class="pricing-card__top__bg"
+                                style="background-image: url(/assets/frontened/images/all/pricing-t-bg-1-2.png);">
+                            </div>
+                        </div>
+                        <div class="pricing-card__content" style="height: 80">
+                            <div class="pricing-card__content__bg"
+                                style="background-image: url(/assets/frontened/images/all/shape.png);">
+                            </div>
+                            <div class="pricing-card">
+                                <ul class="pricing-card__list">
+                                    {!! $price->points !!}
+                                </ul>
+                            </div>
 
 
-                                    </li>
-                                </ul><!-- /.offer-one__service__list -->
-                            </div><!-- /.offer-one__service__content -->
-                        </div><!-- /.offer-one__service -->
-                    </div><!-- /.kitchen-strip-outs-tab -->
-                    <div class="tab fadeInUp animated" data-wow-delay="200ms" id="WoodFloorRepair">
-                        <div class="offer-one__service">
-                            <div class="offer-one__service__image">
-                                <img src="{{ asset('assets/frontened/images/all/service4.jpg') }}"
-                                    alt="offer-service">
-                                <div class="offer-one__service__shape offer-one__service__shape--one"></div>
-                                <!-- /.offer-one__service__shape -->
-                                <div class="offer-one__service__shape offer-one__service__shape--two"></div>
-                                <!-- /.offer-one__service__shape -->
-                            </div><!-- /.offer-one__service__image -->
-                            <div class="offer-one__service__content">
-                                <h3 class="offer-one__service_title">Carpet repair & restoration</h3>
-                                <!-- /.offer-one__service__title -->
-                                <p class="offer-one__service__text">Protecting your carpets and extending their life
-                                    with expert care and maintenance.</p>
-                                <!-- /.offer-one__service__text -->
-                                <ul class="offer-one__service__list">
-                                    <li>
-                                        <span class="fas fa-money-bill"></span><img class="aed">149 /sq.Meter
-
-                                    </li>
-                                    <li>
-                                        <a href="{{ route('booking') }}" class="floens-btn reliable-one__btn">
-                                            <span>Book Now</span>
-                                            <i class="icon-right-arrow"></i>
-                                        </a>
-
-
-                                    </li>
-                                </ul><!-- /.offer-one__service__list -->
-                            </div><!-- /.offer-one__service__content -->
-                        </div><!-- /.offer-one__service -->
-                    </div><!-- /.wood-floor-repair-tab -->
-                </div><!-- /.tab-content -->
-            </div><!-- /.pricing-page__main-tab-box -->
-        </div><!-- /.container -->
-    </section><!-- /.offer-one section-space-two -->
+                            <div class="pricing-card__button">
+                                <a href="{{ route('booking') }}" class="floens-btn pricing-card__btn">
+                                    <span>Book Now</span>
+                                    <i class="icon-right-arrow"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                @endforeach
+            </div>
+        </div>
+    </section>
 
     <section class="projects-one">
         <div class="projects-one__bg"
-            style="background-image: url(assets/frontened/images/backgrounds/projects-bg-1.png);">
+            style="background-image: url(/assets/frontened/images/backgrounds/projects-bg-01.png);">
         </div>
         <!-- /.projects-one__bg -->
         <div class="projects-one__container container-fluid">
@@ -845,7 +1051,7 @@ Washing at affordable rates. Free pickup &amp; delivery in Dubai & Abu Dhabi.')
                 <div class="item">
                     <div class="project-card @@extraClassName">
                         <a href="{{ route('booking') }}" class="project-card__image">
-                            <img src="{{ asset('assets/frontened/images/all/sli3.jpg') }}" alt="Modern Tiles">
+                            <img src="{{ asset('/assets/frontened/images/all/carpet-washing-projects-01.webp') }}" alt="Modern Tiles">
                         </a><!-- /.project-card__image -->
                         <div class="project-card__content">
                             <h3 class="project-card__tagline">Carpet Washing</h3><!-- /.project-card__tagline -->
@@ -863,7 +1069,7 @@ Washing at affordable rates. Free pickup &amp; delivery in Dubai & Abu Dhabi.')
                 <div class="item">
                     <div class="project-card @@extraClassName">
                         <a href="{{ route('booking') }}" class="project-card__image">
-                            <img src="{{ asset('assets/frontened/images/all/proc1.jpg') }}" alt="Modern Tiles">
+                            <img src="{{ asset('/assets/frontened/images/all/carpet-washing-projects-02.webp') }}" alt="Modern Tiles">
                         </a><!-- /.project-card__image -->
                         <div class="project-card__content">
                             <h3 class="project-card__tagline">Carpet Washing</h3><!-- /.project-card__tagline -->
@@ -881,7 +1087,7 @@ Washing at affordable rates. Free pickup &amp; delivery in Dubai & Abu Dhabi.')
                 <div class="item">
                     <div class="project-card @@extraClassName">
                         <a href="{{ route('booking') }}" class="project-card__image">
-                            <img src="{{ asset('assets/frontened/images/all/proc2.jpg') }}" alt="Modern Tiles">
+                            <img src="{{ asset('/assets/frontened/images/all/carpet-washing-projects-03.webp') }}" alt="Modern Tiles">
                         </a><!-- /.project-card__image -->
                         <div class="project-card__content">
                             <h3 class="project-card__tagline">Carpet Washing</h3><!-- /.project-card__tagline -->
@@ -899,7 +1105,7 @@ Washing at affordable rates. Free pickup &amp; delivery in Dubai & Abu Dhabi.')
                 <div class="item">
                     <div class="project-card @@extraClassName">
                         <a href="{{ route('booking') }}" class="project-card__image">
-                            <img src="{{ asset('assets/frontened/images/all/sli1.webp') }}" alt="Modern Tiles">
+                            <img src="{{ asset('/assets/frontened/images/all/carpet-washing-projects-04.webp') }}" alt="Carpet Washing">
                         </a><!-- /.project-card__image -->
                         <div class="project-card__content">
                             <h3 class="project-card__tagline">Carpet Washing</h3><!-- /.project-card__tagline -->
@@ -924,12 +1130,12 @@ Washing at affordable rates. Free pickup &amp; delivery in Dubai & Abu Dhabi.')
 
                             <h6 class="sec-title__tagline">projects</h6><!-- /.sec-title__tagline -->
 
-                            <h3 class="sec-title__title">The Process Behind Our Spotless Result</h3>
+                            <h2 class="sec-title__title">The Process Behind Our Spotless Result</h2>
                             <!-- /.sec-title__title -->
                         </div><!-- /.sec-title -->
 
 
-                        <p class="projects-one__text mb-3">At CarpetWashing Service we have refined every step of our cleaning process through hands on experience customer feedback and a real understanding of how different carpets react to different treatments.</p>
+                        <p class="projects-one__text mb-3">We’ve refined every step of our carpet cleaning through years of experience and customer feedback. By understanding how different carpets react to treatments, we deliver consistent, spotless results every time.</p>
                         <!-- /.projects-one__text -->
                         <div class="projects-one__button">
                             <a href="{{ route('price') }}" class="projects-one__btn floens-btn floens-btn--border">
@@ -952,13 +1158,12 @@ Washing at affordable rates. Free pickup &amp; delivery in Dubai & Abu Dhabi.')
 
                             <h6 class="sec-title__tagline">Achievements</h6><!-- /.sec-title__tagline -->
 
-                            <h3 class="sec-title__title">Our Journey of Excellence</h3>
+                            <h2 class="sec-title__title">Our Journey of Excellence</h2>
                             <!-- /.sec-title__title -->
                         </div><!-- /.sec-title -->
 
 
-                        <p class="reliable-one__text">When we started CarpetWashing Service our mission was clear providing dependable high quality cleaning that does not compromise on care or cost. Back then we did not offer the lowest carpet wash price but we delivered results people noticed and trusted. Over time as our experience grew today we are proud to be part of the trusted names in CarpetWashing Dubai depends on.<br> and
-                            ready to use.</p><!-- /.reliable-one__text -->
+                        <p class="reliable-one__text">From day one, our mission has been clear: provide dependable, high‑quality carpet cleaning without compromise. While we didn’t start with the lowest prices, we built trust by delivering results people noticed. Today, with 9 years of experience, 300+ happy clients every month, and 100% satisfaction, we’re proud to be one of the most trusted names in carpet cleaning Dubai.</p><!-- /.reliable-one__text -->
                         <div class="row align-items-center gutter-y-30">
                             <div class="col-xl-6 col-lg-12 col-md-5 col-sm-6">
                                 <div class="reliable-one__info reliable-one__info--one">
@@ -996,16 +1201,16 @@ Washing at affordable rates. Free pickup &amp; delivery in Dubai & Abu Dhabi.')
                 <div class="col-lg-6 wow fadeInRight" data-wow-duration="1500ms">
                     <div class="reliable-one__images">
                         <div class="reliable-one__image">
-                            <img src="{{ asset('assets/frontened/images/all/sli-1 (5).jpeg') }}" alt="reliable"
+                            <img src="{{ asset('/assets/frontened/images/all/carpet-about-service.webp') }}" alt="reliable"
                                 class="reliable-one__image__one">
                             <div class="reliable-one__image__inner">
-                                <img src="{{ asset('assets/frontened/images/all/sli-1 (6).jpeg') }}" alt="reliable"
+                                <img src="{{ asset('/assets/frontened/images/all/carpet-washing-achivement-02.webp') }}" alt="reliable"
                                     class="reliable-one__image__two">
                             </div><!-- /.reliable-one__image__inner -->
                             <div class="experience reliable-one__experience">
                                 <div class="experience__inner">
                                     <h3 class="experience__year"
-                                        style="background-image: url('assets/frontened/images/shapes/reliable-shape-1-1.png');">
+                                        style="background-image: url('assets/frontened/images/shapes/reliable-shape-1-01.png');">
                                         9
                                     </h3>
                                     <!-- /.experience__year -->
@@ -1041,7 +1246,7 @@ Washing at affordable rates. Free pickup &amp; delivery in Dubai & Abu Dhabi.')
                 <div class="col-xl-3 col-lg-4 col-md-6 ">
                     <div class="product__item wow fadeInUp" data-wow-duration='1500ms' data-wow-delay='000ms'>
                         <div class="product__item__image">
-                            <img src="{{ asset('assets/frontened/images/all/user.png') }}" alt="Natural Stone Tiles">
+                            <img src="{{ asset('/assets/frontened/images/all/carpet-cleaning-step1.webp') }}" alt="Natural Stone Tiles">
                         </div><!-- /.product-image -->
                         <div class="product__item__content">
                             <div>
@@ -1050,13 +1255,7 @@ Washing at affordable rates. Free pickup &amp; delivery in Dubai & Abu Dhabi.')
                             <h3 class="product__item__title" style="font-size: 18px"><a
                                     href="{{ route('price') }}">Book Your Service</a>
                             </h3>
-                            <div class="floens-ratings product__item__ratings">
-                                <span class="icon-star"></span>
-                                <span class="icon-star"></span>
-                                <span class="icon-star"></span>
-                                <span class="icon-star"></span>
-                                <span class="icon-star"></span>
-                            </div><!-- /.product-ratings -->
+                            <p> Fast and simple booking anytime.</p>
                             <!-- /.product-title -->
 
                         </div><!-- /.product-content -->
@@ -1065,7 +1264,7 @@ Washing at affordable rates. Free pickup &amp; delivery in Dubai & Abu Dhabi.')
                 <div class="col-xl-3 col-lg-4 col-md-6 ">
                     <div class="product__item wow fadeInUp" data-wow-duration='1500ms' data-wow-delay='100ms'>
                         <div class="product__item__image">
-                            <img src="{{ asset('assets/frontened/images/all/proc2.jpg') }}" alt="Mosaic Tiles">
+                            <img src="{{ asset('/assets/frontened/images/all/carpet-washing-projects-03.webp') }}" alt="Mosaic Tiles">
                         </div><!-- /.product-image -->
                         <div class="product__item__content">
                             <div>
@@ -1076,13 +1275,7 @@ Washing at affordable rates. Free pickup &amp; delivery in Dubai & Abu Dhabi.')
                                     href="{{ route('price') }}">Customized Washing
                                     Plan</a>
                             </h3>
-                            <div class="floens-ratings product__item__ratings">
-                                <span class="icon-star"></span>
-                                <span class="icon-star"></span>
-                                <span class="icon-star"></span>
-                                <span class="icon-star"></span>
-                                <span class="icon-star"></span>
-                            </div><!-- /.product-ratings -->
+                            <p>Made to suit your carpet needs.</p>
                             <!-- /.product-title -->
                         </div><!-- /.product-content -->
                     </div><!-- /.product-item -->
@@ -1090,7 +1283,7 @@ Washing at affordable rates. Free pickup &amp; delivery in Dubai & Abu Dhabi.')
                 <div class="col-xl-3 col-lg-4 col-md-6 ">
                     <div class="product__item wow fadeInUp" data-wow-duration='1500ms' data-wow-delay='200ms'>
                         <div class="product__item__image">
-                            <img src="{{ asset('assets/frontened/images/all/proc1.jpg') }}"
+                            <img src="{{ asset('/assets/frontened/images/all/carpet-washing-projects-02.webp') }}"
                                 alt="Terracotta Tiles">
                         </div><!-- /.product-image -->
                         <div class="product__item__content">
@@ -1101,13 +1294,7 @@ Washing at affordable rates. Free pickup &amp; delivery in Dubai & Abu Dhabi.')
                                     href="{{ route('price') }}">Deep Washing
                                     Treatment</a>
                             </h3>
-                            <div class="floens-ratings product__item__ratings">
-                                <span class="icon-star"></span>
-                                <span class="icon-star"></span>
-                                <span class="icon-star"></span>
-                                <span class="icon-star"></span>
-                                <span class="icon-star"></span>
-                            </div><!-- /.product-ratings -->
+                            <p>Powerful cleaning for perfect results.</p>
                             <!-- /.product-title -->
 
                         </div><!-- /.product-content -->
@@ -1116,7 +1303,7 @@ Washing at affordable rates. Free pickup &amp; delivery in Dubai & Abu Dhabi.')
                 <div class="col-xl-3 col-lg-4 col-md-6 ">
                     <div class="product__item wow fadeInUp" data-wow-duration='1500ms' data-wow-delay='300ms'>
                         <div class="product__item__image">
-                            <img src="{{ asset('assets/frontened/images/all/return.webp') }}" alt="Encaustic Tiless">
+                            <img src="{{ asset('/assets/frontened/images/all/carpet-work-process-03.webp') }}" alt="Encaustic Tiless">
                         </div><!-- /.product-image -->
                         <div class="product__item__content">
                             <div>
@@ -1125,13 +1312,7 @@ Washing at affordable rates. Free pickup &amp; delivery in Dubai & Abu Dhabi.')
                             <h3 class="product__item__title" style="font-size: 18px"><a
                                     href="{{ route('price') }}">Quick Dry & Return</a>
                             </h3>
-                            <div class="floens-ratings product__item__ratings">
-                                <span class="icon-star"></span>
-                                <span class="icon-star"></span>
-                                <span class="icon-star"></span>
-                                <span class="icon-star"></span>
-                                <span class="icon-star"></span>
-                            </div><!-- /.product-ratings -->
+                            <p>Clean carpets delivered fresh and ready.</p>
                             <!-- /.product-title -->
 
                         </div><!-- /.product-content -->
@@ -1148,250 +1329,96 @@ Washing at affordable rates. Free pickup &amp; delivery in Dubai & Abu Dhabi.')
             <div class="row">
                 <div class="testimonials-one__image-col col-lg-6 wow fadeInLeft" data-wow-duration="1500ms">
                     <div class="testimonials-one__image">
-                        <img src="{{ asset('assets/frontened/images/testimonials/testimonials-image-1-1.jpg') }}"
-                            alt="testimonials">
-                    </div><!-- /.testimonials-one__image -->
-                </div><!-- /.testimonials-one__image-col col-lg-6 -->
+                        <img src="{{ asset('/assets/frontened/images/testimonials/testimonials-image-1-1.jpg') }}" alt="testimonials">
+                    </div>
+                </div>
                 <div class="col-lg-6">
-                    <div class="sec-title @@extraClassName">
+                    <div class="sec-title">
+                        <h6 class="sec-title__tagline">Testimonials</h6>
+                        <h2 class="sec-title__title">Know us from Our Customers</h2>
 
-                        <h6 class="sec-title__tagline">testimoial</h6><!-- /.sec-title__tagline -->
+                        <!-- Write Review Button -->
+                        <div class="text-center mb-4">
+                            <button class="floens-btn" id="writeReviewBtn">Write a Review</button>
+                        </div>
 
-                        <h3 class="sec-title__title">Know us from Our Customers</h3>
-                        <!-- /.sec-title__title -->
-                    </div><!-- /.sec-title -->
+                        <!-- Review Popup Modal -->
+                        <div id="reviewModal" class="modal" style="display:none;">
+                            <div class="modal-content">
+                                <span class="close">&times;</span>
+                                <h3>Submit Your Review</h3>
 
+                                <form id="testimonialForm" action="{{ route('testimonials.store') }}" method="POST">
+                                    @csrf
+                                    <input type="text" name="name" placeholder="Your Name" required>
+                                    <select name="stars" required>
+                                        <option value="">Select Stars</option>
+                                        <option value="1">⭐</option>
+                                        <option value="2">⭐⭐</option>
+                                        <option value="3">⭐⭐⭐</option>
+                                        <option value="4">⭐⭐⭐⭐</option>
+                                        <option value="5">⭐⭐⭐⭐⭐</option>
+                                    </select>
+                                    <textarea name="comment" placeholder="Write your review" required></textarea>
+                                    <button type="submit" class="floens-btn">Submit Review</button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
 
-                </div><!-- /.col-lg-6 -->
+                <!-- Testimonials Carousel -->
                 <div class="testimonials-one__testimonials-col col-xl-9">
                     <div class="testimonials-one__carousel floens-owl__carousel floens-owl__carousel--basic-nav owl-carousel owl-theme"
                         data-owl-options='{
-						"items": 1,
-						"margin": 0,
-						"loop": true,
-						"smartSpeed": 700,
-						"nav": false,
-						"navText": ["<span class=\"icon-slide-left-arrow\"></span>","<span class=\"icon-slide-right-arrow\"></span>"],
-						"dots": true,
-						"autoplay": 600,
-						"responsive":{
-							"0":{
-								"items": 1,
-								"margin": 15
-							},
-							"576":{
-								"items": 1,
-								"margin": 30
-							},
-							"768":{
-								"items": 1,
-								"margin": 30
-							},
-							"992":{
-								"items": 1,
-								"margin": 30
-							},
-							"1200":{
-								"items": 1,
-								"margin": 30
-							}
-						}
-					}'>
+                        "items": 1,
+                        "margin": 0,
+                        "loop": true,
+                        "smartSpeed": 700,
+                        "nav": false,
+                        "dots": true
+                    }'>
+
+                        @foreach($testimonials as $t)
                         <div class="item">
                             <div class="testimonials-card testimonials-card--two">
-                                <div class="testimonials-card__bg"
-                                    style="background-image: url(assets/frontened/images/testimonials/testimonials-card-bg.png);">
-                                </div><!-- /.testimonials-card__bg -->
+
                                 <div class="testimonials-card__top">
-                                    <svg class="testimonials-card__quotes__icon" xmlns="http://www.w3.org/2000/svg"
-                                        viewBox="0 0 87 64" fill="none">
-                                        <path
-                                            d="M0 40.1428H17.5714L5.85705 63.5713H23.4285L35.1428 40.1428V5H0V40.1428Z"
-                                            fill="white" />
-                                        <path
-                                            d="M46.8572 5V40.1428H64.4286L52.7142 63.5713H70.2856L82 40.1428V5H46.8572Z"
-                                            fill="white" />
-                                        <path
-                                            d="M22.5714 34.6428H5.5V0.5H39.6428V35.0248L28.1194 58.0713H11.6661L23.0186 35.3664L23.3804 34.6428H22.5714Z"
-                                            stroke="#C7844F" />
-                                        <path
-                                            d="M69.4286 34.6428H52.3572V0.5H86.5V35.0248L74.9766 58.0713H58.5232L69.8758 35.3664L70.2376 34.6428H69.4286Z"
-                                            stroke="#C7844F" />
-                                    </svg>
-                                    <div class="floens-ratings @@extraClassName">
-                                        <span class="icon-star"></span>
-                                        <span class="icon-star"></span>
-                                        <span class="icon-star"></span>
-                                        <span class="icon-star"></span>
-                                        <span class="icon-star"></span>
-                                    </div><!-- /.product-ratings -->
-                                </div><!-- /.testimonials-card__top -->
+                                    <div class="floens-ratings">
+                                        @for ($i = 0; $i < $t->stars; $i++)
+                                            <span class="icon-star"></span>
+                                            @endfor
+                                    </div>
+                                </div>
                                 <div class="testimonials-card__content">
                                     <div class="testimonials-card__content__inner">
-                                        <p class="testimonials-card__text">"I’m so happy with the service! My carpets
-                                            look brand new, and the team was very friendly and professional. They picked
-                                            everything up and returned it clean, fresh, and perfectly dry. Highly
-                                            recommended!"</p><!-- /.testimonials-card__text -->
+                                        <p class="testimonials-card__text">"{{ $t->comment }}"</p>
                                     </div>
                                     <div class="testimonials-card__person">
                                         <div class="testimonials-card__person__inner">
-
                                             <div class="testimonials-card__person__info">
-                                                <h3 class="testimonials-card__person__name">Jay G. Rothstein</h3>
-                                                <!-- /.testimonials-card__person__name -->
-                                                <span class="testimonials-card__person__designation">Loyal
-                                                    Customer</span><!-- /.testimonials-card__person__designation -->
-                                            </div><!-- /.testimonials-card__person__info -->
-                                        </div><!-- /.testimonials-card__person__inner -->
+                                                <h3 class="testimonials-card__person__name">{{ $t->name }}</h3>
 
-                                    </div><!-- /.testimonials-card__person -->
-                                </div><!-- /.testimonials-card__content -->
-                            </div><!-- /.testimonials-card -->
-                        </div><!-- /.item -->
-                        <div class="item">
-                            <div class="testimonials-card testimonials-card--two">
-                                <div class="testimonials-card__bg"
-                                    style="background-image: url(assets/frontened/images/testimonials/testimonials-card-bg.png);">
-                                </div><!-- /.testimonials-card__bg -->
-                                <div class="testimonials-card__top">
-                                    <svg class="testimonials-card__quotes__icon" xmlns="http://www.w3.org/2000/svg"
-                                        viewBox="0 0 87 64" fill="none">
-                                        <path
-                                            d="M0 40.1428H17.5714L5.85705 63.5713H23.4285L35.1428 40.1428V5H0V40.1428Z"
-                                            fill="white" />
-                                        <path
-                                            d="M46.8572 5V40.1428H64.4286L52.7142 63.5713H70.2856L82 40.1428V5H46.8572Z"
-                                            fill="white" />
-                                        <path
-                                            d="M22.5714 34.6428H5.5V0.5H39.6428V35.0248L28.1194 58.0713H11.6661L23.0186 35.3664L23.3804 34.6428H22.5714Z"
-                                            stroke="#C7844F" />
-                                        <path
-                                            d="M69.4286 34.6428H52.3572V0.5H86.5V35.0248L74.9766 58.0713H58.5232L69.8758 35.3664L70.2376 34.6428H69.4286Z"
-                                            stroke="#C7844F" />
-                                    </svg>
-                                    <div class="floens-ratings @@extraClassName">
-                                        <span class="icon-star"></span>
-                                        <span class="icon-star"></span>
-                                        <span class="icon-star"></span>
-                                        <span class="icon-star"></span>
-                                        <span class="icon-star"></span>
-                                    </div><!-- /.product-ratings -->
-                                </div><!-- /.testimonials-card__top -->
-                                <div class="testimonials-card__content">
-                                    <div class="testimonials-card__content__inner">
-                                        <p class="testimonials-card__text">"Great experience from start to finish. The
-                                            process was easy, and the results were amazing. All the stains and odors are
-                                            gone, and my home smells fresh again. I’ll definitely use their service
-                                            again."</p><!-- /.testimonials-card__text -->
+                                            </div>
+                                        </div>
                                     </div>
-                                    <div class="testimonials-card__person">
-                                        <div class="testimonials-card__person__inner">
-
-                                            <div class="testimonials-card__person__info">
-                                                <h3 class="testimonials-card__person__name">Michael G. Ware</h3>
-                                                <!-- /.testimonials-card__person__name -->
-                                                <span class="testimonials-card__person__designation">Happy
-                                                    Customer</span><!-- /.testimonials-card__person__designation -->
-                                            </div><!-- /.testimonials-card__person__info -->
-                                        </div><!-- /.testimonials-card__person__inner -->
-
-                                    </div><!-- /.testimonials-card__person -->
-                                </div><!-- /.testimonials-card__content -->
-                            </div><!-- /.testimonials-card -->
-                        </div><!-- /.item -->
-                        <div class="item">
-                            <div class="testimonials-card testimonials-card--two">
-                                <div class="testimonials-card__bg"
-                                    style="background-image: url(assets/frontened/images/testimonials/testimonials-card-bg.png);">
-                                </div><!-- /.testimonials-card__bg -->
-                                <div class="testimonials-card__top">
-                                    <svg class="testimonials-card__quotes__icon" xmlns="http://www.w3.org/2000/svg"
-                                        viewBox="0 0 87 64" fill="none">
-                                        <path
-                                            d="M0 40.1428H17.5714L5.85705 63.5713H23.4285L35.1428 40.1428V5H0V40.1428Z"
-                                            fill="white" />
-                                        <path
-                                            d="M46.8572 5V40.1428H64.4286L52.7142 63.5713H70.2856L82 40.1428V5H46.8572Z"
-                                            fill="white" />
-                                        <path
-                                            d="M22.5714 34.6428H5.5V0.5H39.6428V35.0248L28.1194 58.0713H11.6661L23.0186 35.3664L23.3804 34.6428H22.5714Z"
-                                            stroke="#C7844F" />
-                                        <path
-                                            d="M69.4286 34.6428H52.3572V0.5H86.5V35.0248L74.9766 58.0713H58.5232L69.8758 35.3664L70.2376 34.6428H69.4286Z"
-                                            stroke="#C7844F" />
-                                    </svg>
-                                    <div class="floens-ratings @@extraClassName">
-                                        <span class="icon-star"></span>
-                                        <span class="icon-star"></span>
-                                        <span class="icon-star"></span>
-                                        <span class="icon-star"></span>
-                                        <span class="icon-star"></span>
-                                    </div><!-- /.product-ratings -->
-                                </div><!-- /.testimonials-card__top -->
-                                <div class="testimonials-card__content">
-                                    <div class="testimonials-card__content__inner">
-                                        <p class="testimonials-card__text">"The best CarpetWashing company I’ve
-                                            tried. They handled everything at their facility and delivered spotless,
-                                            soft carpets. No mess, no stress—just clean carpets done right."</p>
-                                        <!-- /.testimonials-card__text -->
-                                    </div>
-                                    <div class="testimonials-card__person">
-                                        <div class="testimonials-card__person__inner">
-
-                                            <div class="testimonials-card__person__info">
-                                                <h3 class="testimonials-card__person__name">Kevin J. Poling</h3>
-                                                <!-- /.testimonials-card__person__name -->
-                                                <span class="testimonials-card__person__designation">Customer
-                                                    Reveiews</span><!-- /.testimonials-card__person__designation -->
-                                            </div><!-- /.testimonials-card__person__info -->
-                                        </div><!-- /.testimonials-card__person__inner -->
-
-                                    </div><!-- /.testimonials-card__person -->
-                                </div><!-- /.testimonials-card__content -->
-                            </div><!-- /.testimonials-card -->
-                        </div><!-- /.item -->
-                    </div><!-- /.testimonials-one__carousel -->
-                </div><!-- /.testimonials-one__testimonials-col col-xl-9 -->
-            </div><!-- /.row -->
-        </div><!-- /.container -->
-    </section><!-- /.testimonal-one section-space -->
-    <!-- testimonials end -->
+                                </div>
+                            </div>
+                        </div>
+                        @endforeach
 
 
-
-
-
-    <h3 class="sec-title__title mb-5 text-center">Our Channel Partners</h3>
-    <p class="sec-title__title"> </p>
-
-
-    <section class="partners-static-wrapper">
-        <div class="partners-static-track">
-            <a href="https://alkhyalcurtain.ae//" target="_blank" class="partner-logo">
-                <img src="https://alkhyalcurtain.ae/assets/front/image/catalog/logo.png" alt="Partner 1">
-            </a>
-            <a href="https://curtaincleaning.ae" target="_blank" class="partner-logo">
-                <img loading="lazy" src="{{asset('assets/images/icon.png')}}" alt="curtaincleaning">
-            </a>
-            <a href="https://www.laundryservice.ae" target="_blank" class="partner-logo">
-                <img src="https://www.laundryservice.ae/assets/images/logo.png" alt="Partner 3">
-            </a>
-            <a href="https://curtainlaundry.com" class="partner-logo custom-logo">
-                <div class="logo-text">
-                    <div><span class="green">C</span><span class="black">urtain</span></div>
-                    <div><span class="green">L</span><span class="black">aundry</span></div>
+                    </div>
                 </div>
-                <div class="logo-icon">
-                    <i class="fas fa-hands-wash green-icon"></i>
-                </div>
-            </a>
+            </div>
         </div>
     </section>
+    <!-- testimonials end -->
 
 
     <!-- blog start -->
     <section class="blog-one section-space-two">
-        <div class="blog-one__bg" style="background-image: url(assets/frontened/images/all/bggg.png);"></div>
+        <div class="blog-one__bg" style="background-image: url(/assets/frontened/images/all/carpet-washing-dubai.webp);"></div>
         <!-- /.blog-one__bg -->
         <div class="container">
             <div class="blog-one__top">
@@ -1409,7 +1436,7 @@ Washing at affordable rates. Free pickup &amp; delivery in Dubai & Abu Dhabi.')
                     </div><!-- /.col-lg-8 -->
                     <div class="col-lg-4">
                         <div class="blog-one__top__button">
-                            <a href="{{ url('/blogs') }}" class="floens-btn floens-btn--border">
+                            <a href="{{ route('blogList') }}" target="_blank" class="floens-btn floens-btn--border">
                                 <span>view all</span>
                                 <i class="icon-right-arrow"></i>
                             </a><!-- /.floens-btn floens-btn--border -->
@@ -1432,15 +1459,13 @@ Washing at affordable rates. Free pickup &amp; delivery in Dubai & Abu Dhabi.')
                             <span class="blog-card__date__month">{{ $blog->created_at->format('M') }}</span>
                         </div><!-- /.blog-card__date -->
                         <div class="blog-card__content">
-                            <h2 class="blog-card__title"><a
-                                    href="{{ route('blogDetail', ['slug' => Str::slug($blog->title, '-')]) }}">{{ $blog->title }}</a>
-                            </h2>
+                            <h3 class="blog-card__title"><a href="{{ route('blogDetail', ['slug' => Str::slug($blog->title, '-')]) }}">{{ $blog->title }}</a>
+                            </h3>
                             <!-- /.blog-card__title -->
-                            <p class="blog-card__text">{!! Str::limit($blog->description, 95, '...') !!}</p>
-
+                            {{ Str::words(strip_tags($blog->description), 20, '...') }}
                         </div><!-- /.blog-card__content -->
                         <ul class="list-unstyled blog-card__meta">
-                            <li><a href="#"><i class="icon-user"></i> by Admin</a></li>
+                            <li><a><i class="icon-user"></i> by Admin</a></li>
                         </ul><!-- /.list-unstyled blog-card__meta -->
                     </div><!-- /.blog-card -->
                 </div><!-- /.col-md-6 col-lg-4 -->
@@ -1450,5 +1475,236 @@ Washing at affordable rates. Free pickup &amp; delivery in Dubai & Abu Dhabi.')
     </section><!-- /.blog-one section-space-two -->
     <!-- blog end -->
 
+    <section class="faq-page section-space">
+        <div class="container">
+            <h2 class="page-header__title text-black text-center ">Frequently Asked Questions</h2>
+            <p class="text-black text-center mb-5">
+                We will provide free pick-up and delivery in most of the central parts of Dubai.
+            </p>
+            <div class="row gutter-y-60">
+                <div class="col-lg-6 wow fadeInLeft" data-wow-duration="1500ms">
+                    <div class="faq-accordion floens-accordion" data-grp-name="floens-accordion">
+
+                        <!-- FAQ 1 -->
+                        <div class="accordion">
+                            <div class="accordion-title">
+                                <h4>
+                                    What service does Carpet Washing provide in Dubai?
+                                    <span class="accordion-title__icon"></span>
+                                </h4>
+                            </div>
+                            <div class="accordion-content">
+                                <div class="inner">
+                                    <p>
+                                        Carpet Washing offers professional carpet cleaning services in Dubai, including
+                                        deep washing, stain removal, odor treatment, sanitization, and free pickup &
+                                        delivery anywhere in the city.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- FAQ 2 -->
+                        <div class="accordion">
+                            <div class="accordion-title">
+                                <h4>
+                                    How do I book carpet cleaning in Dubai with Carpet Washing?
+                                    <span class="accordion-title__icon"></span>
+                                </h4>
+                            </div>
+                            <div class="accordion-content">
+                                <div class="inner">
+                                    <p>
+                                        You can book via WhatsApp, phone call, or our website form. Send your location and a
+                                        picture of the carpet, and our team will schedule the pickup instantly.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- FAQ 3 -->
+                        <div class="accordion active">
+                            <div class="accordion-title">
+                                <h4>
+                                    Does Carpet Washing offer pickup and delivery in Dubai?
+                                    <span class="accordion-title__icon"></span>
+                                </h4>
+                            </div>
+                            <div class="accordion-content">
+                                <div class="inner">
+                                    <p>
+                                        Yes, we provide free pickup and delivery anywhere in Dubai, so you don’t need to
+                                        carry heavy carpets yourself. Our team handles everything.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- FAQ 4 -->
+                        <div class="accordion">
+                            <div class="accordion-title">
+                                <h4>
+                                    How long does the carpet cleaning process take?
+                                    <span class="accordion-title__icon"></span>
+                                </h4>
+                            </div>
+                            <div class="accordion-content">
+                                <div class="inner">
+                                    <p>
+                                        Most carpets are cleaned, dried, and delivered back within 24–48 hours depending on
+                                        the material thickness and weather conditions.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- FAQ 5 -->
+                        <div class="accordion">
+                            <div class="accordion-title">
+                                <h4>
+                                    Can Carpet Washing remove stains and bad smells?
+                                    <span class="accordion-title__icon"></span>
+                                </h4>
+                            </div>
+                            <div class="accordion-content">
+                                <div class="inner">
+                                    <p>
+                                        Yes, we specialize in removing coffee stains, food spills, dirt marks, and pet urine
+                                        odors using advanced stain-removal and deodorizing treatments.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- Right Column -->
+                <div class="col-lg-6 wow fadeInRight" data-wow-duration="1500ms" data-wow-delay="200ms">
+                    <div class="faq-accordion floens-accordion" data-grp-name="floens-accordion">
+
+                        <!-- FAQ 6 -->
+                        <div class="accordion">
+                            <div class="accordion-title">
+                                <h4>
+                                    Are the cleaning chemicals safe for homes with children and pets?
+                                    <span class="accordion-title__icon"></span>
+                                </h4>
+                            </div>
+                            <div class="accordion-content">
+                                <div class="inner">
+                                    <p>
+                                        Yes, we use eco-friendly, non-toxic cleaning solutions that are completely safe for
+                                        babies, kids, pets, and sensitive users.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- FAQ 7 -->
+                        <div class="accordion">
+                            <div class="accordion-title">
+                                <h4>
+                                    What types of carpets do you clean?
+                                    <span class="accordion-title__icon"></span>
+                                </h4>
+                            </div>
+                            <div class="accordion-content">
+                                <div class="inner">
+                                    <p>
+                                        We clean all types of carpets including Persian rugs, Turkish rugs, shaggy carpets,
+                                        wool, silk, office carpets, synthetic carpets, and both handmade and machine-made
+                                        rugs.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- FAQ 8 -->
+                        <div class="accordion active">
+                            <div class="accordion-title">
+                                <h4>
+                                    How much does carpet cleaning cost in Dubai?
+                                    <span class="accordion-title__icon"></span>
+                                </h4>
+                            </div>
+                            <div class="accordion-content">
+                                <div class="inner">
+                                    <p>
+                                        Prices depend on the size, fabric, and condition of your carpet. For an instant
+                                        quote, send us a picture on WhatsApp and our team will provide a quick estimate.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- FAQ 9 -->
+                        <div class="accordion">
+                            <div class="accordion-title">
+                                <h4>
+                                    Why do people in Dubai choose Carpet Washing?
+                                    <span class="accordion-title__icon"></span>
+                                </h4>
+                            </div>
+                            <div class="accordion-content">
+                                <div class="inner">
+                                    <p>
+                                        Customers choose us for fast service, affordable pricing, deep washing, odor
+                                        removal, eco-friendly cleaning, and free pickup & delivery across Dubai—ensuring
+                                        guaranteed fresh results every time.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- FAQ 10 -->
+                        <div class="accordion">
+                            <div class="accordion-title">
+                                <h4>
+                                    Is same-day carpet cleaning available in Dubai?
+                                    <span class="accordion-title__icon"></span>
+                                </h4>
+                            </div>
+                            <div class="accordion-content">
+                                <div class="inner">
+                                    <p>
+                                        Yes, same-day pickup is available in selected Dubai areas depending on team
+                                        availability and schedule.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+
     <!-- client carousel start -->
+    @endsection
+
+    @section('script')
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+
+            const modal = document.getElementById("reviewModal");
+            const btn = document.getElementById("writeReviewBtn");
+            const closeBtn = document.querySelector(".close");
+
+            btn.onclick = () => modal.style.display = "block";
+
+            closeBtn.onclick = () => modal.style.display = "none";
+
+            window.onclick = e => {
+                if (e.target === modal) modal.style.display = "none";
+            };
+
+        });
+    </script>
+
+
     @endsection

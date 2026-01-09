@@ -32,6 +32,7 @@ class PriceController extends Controller
         // Validate input
         $request->validate([
             'name' => 'required|string|max:255',
+            'old_price' => 'required|numeric',
             'price' => 'required|numeric',
             'points' => 'required|string',
         ]);
@@ -39,6 +40,7 @@ class PriceController extends Controller
         // Create a new product
         Price::create([
             'name' => $request->name,
+            'old_price' => $request->old_price,
             'price' => $request->price,
             'points' => $request->points,
         ]);
@@ -72,6 +74,7 @@ class PriceController extends Controller
     {
         $request->validate([
             'name' => 'required|string|max:255',
+            'old_price' => 'required|numeric',
             'price' => 'required|numeric',
             'points' => 'required|string',
         ]);
@@ -79,6 +82,7 @@ class PriceController extends Controller
         $prices = Price::findOrFail($id);
         $prices->update([
             'name' => $request->name,
+            'old_price' => $request->old_price,
             'price' => $request->price,
             'points' => $request->points,
         ]);

@@ -92,7 +92,7 @@
                                                     <td>{!! $blog->description !!}</td>
                                                     <td>
                                                         @if ($blog->image)
-                                                            <img src="{{ asset('assets/upload/prod/' . $blog->image) }}"
+                                                            <img src="{{ asset('/assets/upload/prod/' . $blog->image) }}"
                                                                 alt="{{ $blog->title }}" width="100">
                                                         @else
                                                             <span>No Image</span>

@@ -1,33 +1,77 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="https://www.sitemaps.org/schemas/sitemap/0.9" generatedBy="MetaDigital Marketing">
+<urlset
+      xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+      xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:schemaLocation="http://www.sitemaps.org/schemas/sitemap/0.9
+            http://www.sitemaps.org/schemas/sitemap/0.9/sitemap.xsd">
+<!-- created with Free Online Sitemap Generator www.xml-sitemaps.com -->
+
+
 <url>
-<loc>https://carpetcleaner.ae</loc>
-<lastmod>2025-03-01</lastmod>
-<priority>1</priority>
+  <loc>https://carpetwashing.ae/</loc>
+  <lastmod>2025-12-30T12:10:45+00:00</lastmod>
+  <priority>1.00</priority>
 </url>
 <url>
-<loc>https://carpetcleaner.ae/book-online</loc>
-<lastmod>2025-03-01</lastmod>
-<priority>0.9</priority>
+  <loc>https://carpetwashing.ae/services</loc>
+  <lastmod>2025-12-30T12:10:45+00:00</lastmod>
+  <priority>0.80</priority>
 </url>
 <url>
-<loc>https://carpetcleaner.ae/pricing</loc>
-<lastmod>2025-03-01</lastmod>
-<priority>0.8</priority>
+  <loc>https://carpetwashing.ae/services/carpet-deep-cleaning-dubai</loc>
+  <lastmod>2025-12-30T12:10:45+00:00</lastmod>
+  <priority>0.80</priority>
 </url>
 <url>
-<loc>https://carpetcleaner.ae/about-us</loc>
-<lastmod>2025-03-01</lastmod>
-<priority>0.7</priority>
+  <loc>https://carpetwashing.ae/services/persian-carpet-cleaning-dubai</loc>
+  <lastmod>2025-12-30T12:10:45+00:00</lastmod>
+  <priority>0.80</priority>
 </url>
 <url>
-<loc>https://carpetcleaner.ae/faq</loc>
-<lastmod>2025-03-01</lastmod>
-<priority>0.6</priority>
+  <loc>https://carpetwashing.ae/services/office-carpet-cleaning-dubai</loc>
+  <lastmod>2025-12-30T12:10:45+00:00</lastmod>
+  <priority>0.80</priority>
 </url>
 <url>
-<loc>https://carpetcleaner.ae/thank-you</loc>
-<lastmod>2025-03-01</lastmod>
-<priority>0.4</priority>
+  <loc>https://carpetwashing.ae/services/rug-cleaning-services-dubai</loc>
+  <lastmod>2025-12-30T12:10:45+00:00</lastmod>
+  <priority>0.80</priority>
 </url>
+<url>
+  <loc>https://carpetwashing.ae/services/carpet-repair-and-restoration</loc>
+  <lastmod>2025-12-30T12:10:45+00:00</lastmod>
+  <priority>0.80</priority>
+</url>
+<url>
+  <loc>https://carpetwashing.ae/pricing</loc>
+  <lastmod>2025-12-30T12:10:45+00:00</lastmod>
+  <priority>0.80</priority>
+</url>
+<url>
+  <loc>https://carpetwashing.ae/book-online</loc>
+  <lastmod>2025-12-30T12:10:45+00:00</lastmod>
+  <priority>0.80</priority>
+</url>
+<url>
+  <loc>https://carpetwashing.ae/about-us</loc>
+  <lastmod>2025-12-30T12:10:45+00:00</lastmod>
+  <priority>0.80</priority>
+</url>
+<url>
+  <loc>https://carpetwashing.ae/contact-us</loc>
+  <lastmod>2025-12-30T12:10:45+00:00</lastmod>
+  <priority>0.80</priority>
+</url>
+<url>
+  <loc>https://carpetwashing.ae/blog</loc>
+  <lastmod>2025-12-30T12:10:45+00:00</lastmod>
+  <priority>0.80</priority>
+</url>
+<url>
+  <loc>https://carpetwashing.ae/faq</loc>
+  <lastmod>2025-12-30T12:10:45+00:00</lastmod>
+  <priority>0.80</priority>
+</url>
+
+
 </urlset>

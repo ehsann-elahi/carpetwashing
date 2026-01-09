@@ -17,6 +17,9 @@
             <li class="nav-item" data-item="blog"><a class="nav-item-hold"><i class="nav-icon i-Windows-2"></i><span class="nav-text">Blogs</span></a>
                 <div class="triangle"></div>
             </li>
+            <li class="nav-item" data-item="testinomial"><a class="nav-item-hold"><i class="nav-icon i-Windows-2"></i><span class="nav-text">Testimonial</span></a>
+                <div class="triangle"></div>
+            </li>
         </ul>
     </div>
 
@@ -37,7 +40,13 @@
                 <div class="triangle"></div>
             </li>
         </ul>
-     
+        <ul class="childNav" data-parent="testinomial">
+            <li class="nav-item"><a class="nav-item-hold" href="{{ route('admin.testimonials') }}"><i class="nav-icon i-Library"></i><span class="nav-text">View Testinomial</span></a>
+                <div class="triangle"></div>
+            </li>
+           
+        </ul>
+        
     </div>
     <div class="sidebar-overlay"></div>
 </div>

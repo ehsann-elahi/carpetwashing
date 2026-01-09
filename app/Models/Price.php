@@ -10,6 +10,7 @@ class Price extends Model
 
     protected $fillable  = [
       'name',
+      'old_price',
       'price',
       'points',
     ];
